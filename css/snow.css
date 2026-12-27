@@ -1,5 +1,5 @@
 #pick { position: absolute; inset: 0; background: #dcebf6; padding: 14px 20px; text-align: center; }
-#pick h1, #drawer h1 { font-weight: 400; font-size: 21px; margin: 12px 0 18px; }
+#pick h1, #drawer h1 { font-weight: 400; font-size: 24px; margin: 10px 0 16px; }
 #pick p { font-size: 21px; margin: 0 0 14px; }
 .back { position: absolute; left: 10px; top: 10px; width: 48px; height: 48px; font-size: 38px; line-height: 44px; color: #22405f; text-decoration: none; }
 .molds { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }

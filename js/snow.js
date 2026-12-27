@@ -166,7 +166,7 @@ function pick() {
   phase = 'pick'; running = false; hint(''); $('over').hidden = $('drawer').hidden = true; $('act').hidden = $('again').hidden = true; document.querySelector('.hud').hidden = true;
   const keys = ['duck', 'snowman', 'santa', 'poop', 'cat', 'dog'];
   if (!keys.includes(kind)) kind = 'duck';
-  $('pick').innerHTML = `<a class="back" href="./" aria-label="메뉴로">‹</a><h1>눈오리 만들기</h1><p>어떤 모양을 만들까요?</p><div class="molds">${keys.map(k => `<button data-k="${k}" aria-pressed="${k === kind}">${Art.svg(Art.L('M6 6L56 44', Art.COL[k][2], 15) + Art.L('M6 6L56 44', Art.COL[k][1], 10) + Art.outer(k), -66, -66, 132, 124)}${Art.names[k]}</button>`).join('')}</div><button id="own">+ 내가 직접 그리기</button><button class="btn" id="go"></button>`;
+  $('pick').innerHTML = `<a class="back" href="./" aria-label="메뉴로">‹</a><h1 class="title">눈오리 만들기</h1><p>어떤 모양을 만들까요?</p><div class="molds">${keys.map(k => `<button data-k="${k}" aria-pressed="${k === kind}">${Art.svg(Art.L('M6 6L56 44', Art.COL[k][2], 15) + Art.L('M6 6L56 44', Art.COL[k][1], 10) + Art.outer(k), -66, -66, 132, 124)}${Art.names[k]}</button>`).join('')}</div><button id="own">+ 내가 직접 그리기</button><button class="btn" id="go"></button>`;
   const show = () => { $('go').textContent = `2분 도전 시작 (${Art.names[kind]})`; document.querySelectorAll('.molds button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === kind)); };
   document.querySelectorAll('.molds button').forEach(b => b.onclick = () => { kind = b.dataset.k; show(); });
   $('go').onclick = start; $('own').onclick = () => { phase = 'draw'; line = []; holding = false; $('usedraw').disabled = true; $('pick').hidden = true; $('drawer').hidden = false; $('drawer').querySelector('p').textContent = '한 번에 모양을 그려 보세요'; };

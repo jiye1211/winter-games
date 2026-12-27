@@ -13,7 +13,11 @@
 | 강조 | `#ffd76a` |
 | 오리 집게 | `#2f9c92` |
 
-글꼴은 Jua입니다.
+- 게임 타이틀: 덴키칩 한글(x10y12pxDenkiChipHangul), 코드 이름 `DK`. 픽셀 글꼴이라 크기는 12의 배수(24, 36, 48px)로 쓴다.
+- 나머지 글: Jua.
+
+`assets/fonts/denkichip-title.woff2`에는 용량을 줄이려고 타이틀에 쓰는 글자만 들어 있다. 타이틀 문구를 바꾸면 원본 글꼴에서 필요한 글자를 다시 뽑아야 한다(`pyftsubset 원본.woff2 --text="새 문구" --flavor=woff2`).
+라이선스는 SIL OFL 1.1이며 `assets/licenses/denkichip.txt`에 있다.
 
 ## 눈오리 화면
 
