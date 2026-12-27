@@ -1,0 +1,52 @@
+<!DOCTYPE html><meta charset="utf-8"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap">
+<style>body{margin:0;background:#e6edf3;font-family:Jua;color:#1d3047;width:1320px}#g{display:grid;grid-template-columns:repeat(3,360px);gap:44px 60px;padding:44px 60px 50px}
+.p svg{display:block;border-radius:30px;box-shadow:0 0 0 7px #1b2838}.p div{font-size:22px;margin:0 0 18px 4px}text{font-family:Jua}</style><div id="g"></div><script src="lib.js"></script><script>
+const e=(x,y,a,b=a)=>`<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}"/>`,p=d=>`<path d="${d}"/>`;
+const eye=(x,y,c,r=2.8)=>C(x,y,r,c);
+const body='M-28 44Q-34 4 0 2Q34 4 28 44Q0 51-28 44z';
+const SH={
+duck:[[p('M-46 6Q-42 40 0 40Q46 40 48-4Q47-16 36-11Q20-2 4-4Q-42-8-46 6z'),p('M-32-28L-54-21Q-53-12-32-13z'),e(-14,-24,23)],c=>eye(-20,-30,c,3.4)+L('M6 12Q24 22 34 4',c,3)],
+snowman:[[e(0,20,31,28),e(0,-19,21),p('M-23-33Q0-28 23-33V-39Q14-40 13-42L11-58Q0-62-11-58L-13-42Q-14-40-23-39z')],c=>eye(-7,-21,c)+eye(7,-21,c)+L('M0-15L9-12',c,4)+L('M-17-4Q0 5 17-4M9 0L13 13',c,4)+eye(0,18,c)+eye(0,29,c)],
+santa:[[p(body),e(0,-14,23),p('M-24-12Q-27 24 0 27Q27 24 24-12Q0 4-24-12z'),p('M-24-22Q-14-60 14-54Q32-47 33-28Q24-36 21-22z'),e(34,-24,7),p('M-26-28Q0-34 26-28Q31-22 26-17Q0-23-26-17Q-31-22-26-28z')],c=>eye(-8,-11,c)+eye(8,-11,c)+L('M-9 0Q-4 3 0-1Q4 3 9 0',c,3)+L('M-24 36Q0 42 24 36',c,3)],
+poop:[[e(0,31,45,17),e(0,10,34,16),e(1,-9,23,14),p('M-14-15Q-14-28 2-34Q8-38 4-50Q24-38 17-15Q2-7-14-15z')],c=>eye(-11,8,c,3.4)+eye(11,8,c,3.4)+L('M-6 15Q0 21 6 15',c,3)],
+cat:[[p('M20 40Q60 40 52 4Q46-8 40 2Q44 24 18 26z'),p(body),p('M-30-18L-27-54L-4-38z'),p('M30-18L27-54L4-38z'),e(0,-17,31,25)],c=>eye(-12,-19,c,3.2)+eye(12,-19,c,3.2)+L('M-5-9Q-2-5 0-10Q2-5 5-9',c,2.6)+L('M-20-10L-36-7M20-10L36-7M-20-14L-36-17M20-14L36-17',c,2)+L('M-8 44V34M8 44V34',c,3)],
+dog:[[p('M20 34Q46 26 48 4Q42-6 36 2Q34 14 20 18z'),p(body),e(0,-20,28,26),e(0,-9,15,12),p('M-18-42Q-46-42-44-8Q-40 10-28-2Q-24-22-14-36z'),p('M18-42Q46-42 44-8Q40 10 28-2Q24-22 14-36z')],c=>eye(-10,-24,c,3.2)+eye(10,-24,c,3.2)+`<ellipse cx="0" cy="-14" rx="5" ry="3.6" fill="${c}"/>`+L('M0-10V-6Q-4-2-7-5M0-6Q4-2 7-5',c,2.4)+L('M-8 44V34M8 44V34',c,3)]};
+const COL={duck:['#7fd6cb','#2f9c92','#1d6f69'],snowman:['#8fb8f2','#4a7fd0','#2c569b'],santa:['#f58a7f','#d8443c','#96281f'],poop:['#dcb5f0','#a873cb','#734495'],cat:['#ffc0cf','#e77f9b','#a94a67'],dog:['#c4df8b','#83ad43','#56772a']};
+let N=0;const grad=(a,b)=>{const id='z'+(N++);return[id,`<radialGradient id="${id}" cx=".36" cy=".26" r=".85"><stop stop-color="${a}"/><stop offset="1" stop-color="${b}"/></radialGradient>`]};
+const solid=(k,a,b,edge,det,w=7)=>{const[i,g]=grad(a,b),s=SH[k][0].join('');return `<defs>${g}</defs><g fill="${edge}" stroke="${edge}" stroke-width="${w}" stroke-linejoin="round">${s}</g><g fill="url(#${i})">${s}</g>${SH[k][1](det)}`};
+const outer=k=>{const[a,b,c]=COL[k];return solid(k,a,b,c,c)+`<ellipse cx="-12" cy="-32" rx="7" ry="4" fill="#fff" opacity=".55" transform="rotate(-30 -12 -32)"/>`};
+const inner=(k,fill)=>{const[a,b,c]=COL[k],s=SH[k][0].join('');const id='y'+(N++);return `<clipPath id="${id}">${s}</clipPath><g fill="${b}" stroke="${b}" stroke-width="15" stroke-linejoin="round">${s}</g><g fill="${a}" stroke="${a}" stroke-width="9" stroke-linejoin="round">${s}</g><g fill="${c}">${s}</g>${fill?`<g clip-path="url(#${id})">${P(`M-70 ${40-fill*90}Q-40 ${28-fill*90}-16 ${42-fill*90}T30 ${36-fill*90}T70 ${40-fill*90}V70H-70z`,'#eef6fc')}${P('M-70 34Q0 20 70 36V70H-70z','#d3e3f0')}</g>`:''}`};
+const snowS=(k,hurt)=>{const id='x'+(N++);const s=solid(k,'#ffffff','#d6e5f1','#a9c5dc','#86a9c5',4);
+ if(!hurt)return `<ellipse cx="6" cy="44" rx="56" ry="11" fill="#9dbdd6" opacity=".7"/>`+s;
+ return `<ellipse cx="6" cy="44" rx="56" ry="11" fill="#9dbdd6" opacity=".7"/><mask id="${id}"><rect x="-80" y="-80" width="160" height="160" fill="#fff"/><path d="M52-26L30-18L34-6L22 2L31 12L27 20L60 18z M-60-34L-44-28L-40-20L-46-14L-40-6L-60-4z M-22-54L-14-42L-6-46L0-38L8-44L10-56z" fill="#000"/></mask><g mask="url(#${id})">${s}</g>${L('M31 12L18 16L12 26L2 28M-14-42L-10-30L-16-20M-30 10L-22 20L-26 30','#6f97b8',2.6)}`+[[44,34,7],[56,40,5],[38,44,4],[-54,38,6],[-62,44,4],[60,28,3.5],[-46,46,3]].map(([x,y,r])=>P(`M${x-r} ${y}L${x-r*.3} ${y-r}L${x+r} ${y-r*.4}L${x+r*.7} ${y+r*.7}L${x-r*.5} ${y+r*.8}z`,'#fff','stroke="#a9c5dc" stroke-width="1.5"')).join('')};
+// first-person gloved hand gripping a handle that runs along local y
+const hand=(flip)=>`<g transform="scale(${flip?-1:1} 1)">${P('M-36 62L-62 260H54L38 62z','#33527c')+L('M-20 92L-34 250M14 92L18 250','#294467',4)+box(-43,46,88,30,13,'#f3e9da')+L('M-28 52V70M-14 52V70M0 52V70M14 52V70M28 52V70','#d9c9b2',3)}${P('M-34 50Q-46 0-34-30Q-20-46 8-42Q36-36 38 0Q38 30 32 50z','#a8322c')}</g>`;
+const fing=(flip)=>`<g transform="scale(${flip?-1:1} 1)">${[-34,-13,8,28].map((y,i)=>box(-38+(i==3?4:0),y,56-(i==3?8:0),20,10,'#d8443c')+box(-32,y+4,34,5,2.5,'#ee7a70')).join('')}${P('M40 26Q46-6 30-34Q20-48 12-40Q8-32 16-18Q22 0 18 30z','#c23a33')}</g>`;
+// o: hands and mold positions
+const tongs=(k,o)=>{const[a,b,c]=COL[k];const{lh,rh,pv,lm,rm,s,closed,fill}=o;
+ const arm=(h,m)=>{const d=`M${h[0]} ${h[1]+44}L${h[0]+(pv[0]-h[0])*.25} ${h[1]-40}Q${(h[0]+pv[0])/2} ${(h[1]+pv[1])/2-10} ${pv[0]} ${pv[1]}Q${m[0]+(pv[0]-m[0])*.25} ${(pv[1]+m[1])/2+16} ${m[0]} ${m[1]+20}`;return L(d,c,25)+L(d,b,19)+L(d,a,5)};
+ const la=Math.atan2(pv[0]-lh[0],lh[1]-pv[1])*57.3*.6,ra=Math.atan2(pv[0]-rh[0],rh[1]-pv[1])*57.3*.6;
+ let q=at(lh[0],lh[1],1,hand(0),la)+at(rh[0],rh[1],1,hand(1),ra)+arm(rh,lm)+arm(lh,rm)+C(pv[0],pv[1],15,c)+C(pv[0],pv[1],9,a)+L(`M${pv[0]-4} ${pv[1]}h8`,c,3);
+ q+=closed?at(lm[0]+5,lm[1]+5,s*1.04,inner(k,0))+at(rm[0],rm[1],s,outer(k)):at(lm[0],lm[1],s,inner(k,fill),-9)+at(rm[0],rm[1],s,outer(k),9);
+ return q+at(lh[0],lh[1],1,fing(0),la)+at(rh[0],rh[1],1,fing(1),ra)};
+const ground=()=>{let c=box(0,0,360,720,0,'#a9cdea')+P('M0 128Q90 84 190 118T360 104V240H0z','#c8dfef');[[24,150,.75],[70,140,.5],[300,136,.6],[340,150,.85]].forEach(([x,y,s])=>c+=at(x,y,s,tree));
+ c+=P('M0 150Q180 126 360 150V720H0z','#eaf3fa')+P('M0 330Q120 300 220 340T360 330V720H0z','#dfecf6')+P('M0 520Q160 480 360 530V720H0z','#d3e4f1');
+ [[40,215],[290,205],[60,420],[310,440],[170,190],[24,330]].forEach(([x,y])=>c+=L(`M${x} ${y}q16-7 34 0`,'#bcd4e6',3));return c};
+const hud=(t,pc)=>box(14,18,98,40,20,'#17304f')+T(63,45,t,20)+box(122,18,176,40,20,'#17304f')+T(140,44,'완성도',15,'#c6d9ec','start')+box(190,34,56,8,4,'#44607f')+box(190,34,56*pc/100,8,4,'#ffd76a')+T(288,45,pc+'%',16,'#fff','end')+C(328,38,20,'#17304f')+box(321,30,5,16,1,'#fff')+box(330,30,5,16,1,'#fff');
+const say=(t,y=92)=>box(180-t.length*8.6-12,y-23,t.length*17.2+24,35,17,'#fff')+T(180,y,t,18,dark);
+const names={duck:'오리',snowman:'눈사람',santa:'산타',poop:'똥',cat:'고양이',dog:'강아지'};
+const pick=()=>{let c=box(0,0,360,720,0,'#dcebf6')+hdr('눈오리 만들기')+T(180,112,'어떤 모양을 만들까요?',22,dark);
+ Object.keys(names).forEach((k,i)=>{const x=22+(i%2)*162,y=132+(i/2|0)*150,on=k=='duck';c+=box(x,y,154,140,20,'#f9fcff',on?'stroke="#2f9c92" stroke-width="5"':'')+L(`M${x+77} ${y+70}L${x+128} ${y+104}`,COL[k][2],15)+L(`M${x+77} ${y+70}L${x+128} ${y+104}`,COL[k][1],10)+at(x+72,y+62,.86,outer(k))+T(x+77,y+130,names[k],18,dark)});
+ return svg(c+box(22,584,316,46,16,'none','stroke="#5d86a5" stroke-width="2.5" stroke-dasharray="7 6"')+T(180,614,'+ 내가 직접 그리기',18,'#345d7d')+box(22,646,316,54,27,'#d8443c')+T(180,680,'오리로 시작',21))};
+const scoop=()=>svg(ground()+at(180,250,1,P('M-150 40Q-110-24-50-14Q0-44 56-16Q116-20 150 40Q0 74-150 40z','#fff')+P('M-150 40Q0 20 150 40Q0 74-150 40z','#cbdeec'))+tongs('duck',{lh:[70,588],rh:[290,588],pv:[180,412],lm:[98,262],rm:[264,262],s:1.32,fill:.62})+hud('1:52',18)+say('집게를 벌려 눈을 가득 담아요'));
+const press=()=>{let c=ground()+tongs('duck',{lh:[128,590],rh:[232,590],pv:[180,424],lm:[180,268],rm:[180,268],s:1.75,closed:1})+hud('1:21',58)+say('초록 구간에서 꾹 눌러요');
+ c+=L('M72 210L54 200M66 250H46M290 208L308 198M296 250H316','#fff',6);[[84,340],[70,322],[282,338],[300,318],[100,356]].forEach(([x,y],i)=>c+=C(x,y,4+i%3,'#fff'));
+ return svg(c+L('M36 592H66M56 580L68 592L56 604M324 592H294M304 580L292 592L304 604','#17304f',6)+box(318,190,24,220,12,'#17304f')+box(323,195,14,60,7,'#e8776d')+box(323,255,14,56,0,'#5fc08a')+box(323,311,14,94,7,'#8fb1cc')+P('M314 278L298 268V288z','#17304f')+T(306,180,'누르는 힘',15,dark))};
+const openT=(hurt)=>tongs('duck',{lh:[54,612],rh:[306,612],pv:[180,498],lm:[62,404],rm:[298,404],s:.86,fill:0});
+const broke=()=>svg(ground()+at(180,258,1.75,snowS('duck',1))+openT()+hud('0:58',61)+say('앗, 부서졌어요!')+box(178,144,164,34,17,'#d8443c')+T(260,167,'부서진 곳 3곳 -150',17)+box(98,664,164,42,21,'#17304f')+T(180,691,'눈 덧붙여 다시 뭉치기',15.5));
+const good=()=>{let c=ground()+at(180,258,1.75,snowS('duck')+L('M-34 8L-26 16L-30 24L-22 32','#6f97b8',2.6))+openT()+hud('0:16',95)+say('거의 완벽해요!');[[62,190],[300,186],[318,290],[44,284]].forEach(([x,y],i)=>c+=at(x,y,i%2?.8:1.1,P('M0-15Q2-2 15 0Q2 2 0 15Q-2 2-15 0Q-2-2 0-15z','#ffc93f')));return svg(c+box(98,664,164,42,21,'#2f7d63')+T(180,691,'완성하기',18))};
+const res=()=>{let c=ground()+box(0,0,360,720,0,'#17304f','opacity=".35"')+box(24,76,312,570,28,'#f9fcff')+T(180,122,'눈오리 완성!',28,dark)+box(48,142,264,170,20,'#c9dff0')+at(180,234,1.4,snowS('duck')+L('M-34 8L-26 16L-30 24L-22 32','#6f97b8',2.6));
+ c+=T(180,376,'900점',58,'#d8443c');[['완성도 95%','+950'],['부서진 곳 1곳','-50']].forEach(([a,b],i)=>c+=T(54,418+i*34,a,18,dark,'start')+T(306,418+i*34,b,18,i?'#d8443c':'#2f7d63','end'));
+ return svg(c+box(48,482,264,52,26,'#d8443c')+T(180,515,'다시 만들기',20)+box(48,546,264,46,23,'#dcebf6')+T(180,576,'다른 모양 고르기',18,dark)+T(180,624,'메뉴로',17,'#4d6c8b'))};
+g.innerHTML=[['1. 모양 틀 고르기',pick],['2. 눈 담기',scoop],['3. 꾹 눌러 뭉치기',press],['4. 부서지면 감점',broke],['5. 다시 뭉쳐 완성',good],['6. 최종 점수',res]].map(([t,f])=>`<div class="p"><div>${t}</div>${f()}</div>`).join('');
+</script>

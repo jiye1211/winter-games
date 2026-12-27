@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<button id="reset">새 집게 만들기</button><br>
+<canvas id="c" width="360" height="560" style="max-width:100%;touch-action:none"></canvas>
+<script>
+const canvas = document.getElementById('c');
+const ctx = canvas.getContext('2d');
+let points = [], mold = null, drawing = false, stamps = [];
+
+function pos(e) {
+  const r = canvas.getBoundingClientRect();
+  return { x: (e.clientX - r.left) * canvas.width / r.width,
+           y: (e.clientY - r.top) * canvas.height / r.height };
+}
+
+function path(pts, dx, dy) {
+  ctx.beginPath();
+  pts.forEach(p => ctx.lineTo(p.x + dx, p.y + dy));
+  ctx.closePath();
+}
+
+function render() {
+  ctx.fillStyle = '#cfe3f5';
+  ctx.fillRect(0, 0, 360, 560);
+  stamps.forEach(s => {
+    ctx.fillStyle = '#8fb0cc'; path(s.pts, s.x + 5, s.y + 7); ctx.fill(); // 그림자
+    ctx.fillStyle = '#ffffff'; path(s.pts, s.x, s.y); ctx.fill();         // 눈
+  });
+  if (drawing) { ctx.strokeStyle = '#335'; path(points, 0, 0); ctx.stroke(); }
+  ctx.fillStyle = '#335';
+  ctx.font = '16px sans-serif';
+  ctx.fillText(mold ? '눈밭을 탭해서 찍어보세요' : '집게 모양을 한 번에 그려보세요', 12, 24);
+}
+
+// 그린 모양을 중심 기준, 가로세로 최대 80 크기로 맞추기
+function makeMold(pts) {
+  const xs = pts.map(p => p.x), ys = pts.map(p => p.y);
+  const minX = Math.min(...xs), maxX = Math.max(...xs);
+  const minY = Math.min(...ys), maxY = Math.max(...ys);
+  const k = 80 / Math.max(maxX - minX, maxY - minY, 1);
+  return pts.map(p => ({ x: (p.x - (minX + maxX) / 2) * k,
+                         y: (p.y - (minY + maxY) / 2) * k }));
+}
+
+canvas.onpointerdown = e => {
+  if (mold) stamps.push({ pts: mold, ...pos(e) });
+  else { drawing = true; points = [pos(e)]; }
+  render();
+};
+canvas.onpointermove = e => {
+  if (drawing) { points.push(pos(e)); render(); }
+};
+canvas.onpointerup = canvas.onpointercancel = () => {
+  if (!drawing) return;
+  drawing = false;
+  if (points.length > 5) mold = makeMold(points);
+  render();
+};
+document.getElementById('reset').onclick = () => { mold = null; render(); };
+render();
+</script>

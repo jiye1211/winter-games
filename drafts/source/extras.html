@@ -1,0 +1,32 @@
+<!DOCTYPE html><meta charset="utf-8"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap">
+<style>body{margin:0;background:#e6edf3;font-family:Jua;color:#1d3047;width:1320px;position:relative}text{font-family:Jua}
+.row{display:flex;gap:60px;padding:44px 60px 0;align-items:flex-start}h2{font-weight:400;font-size:26px;margin:0 0 18px}
+svg{display:block}.ph{border-radius:26px;box-shadow:0 0 0 7px #1b2838}.cap{font-size:17px;color:#4d6c8b;margin:16px 0 0;line-height:1.45}
+.tab{display:flex;align-items:center;gap:10px;background:#fff;border-radius:12px 12px 0 0;padding:10px 16px;font-size:16px;width:220px}.bar{background:#c9d6e1;padding:10px 12px 0;border-radius:14px 14px 0 0;margin-top:26px}.url{background:#fff;padding:10px 16px;font-size:14px;color:#4d6c8b}
+#og{border-radius:16px;overflow:hidden}table{border-collapse:collapse;font-size:18px;margin-top:0;width:100%}td{padding:11px 0;border-bottom:1px solid #b9cbd9}td:last-child{text-align:right;color:#2f7470}</style>
+<div id="b"></div><script src="lib.js"></script><script>
+const icon=(n)=>`<svg width="${n}" height="${n}" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><rect width="64" height="64" rx="15" fill="#274b86"/><g transform="translate(32.5 35) scale(.6)"><path d="${duck}" fill="#fff"/><path d="M-27-29L-48-24Q-48-13-29-14z" fill="#f2a33a"/><circle cx="-12" cy="-27" r="5" fill="#22344a"/></g></svg>`;
+R=21;const og=(w)=>`<svg width="${w}" height="${w*630/1200}" viewBox="0 0 1200 630"><defs><linearGradient id="n2" x2="0" y2="1"><stop stop-color="#10234a"/><stop offset="1" stop-color="#4b6da0"/></linearGradient></defs>${box(0,0,1200,630,0,'url(#n2)')}${C(1060,110,46,'#fff3cf')}${at(0,0,3.34,flakes(60,150))}${P('M0 500Q260 410 600 490T1200 450V630H0z','#b9cee5')}${P('M0 560Q400 500 1200 560V630H0z','#eef5fb')}
+${T(80,210,'겨울 미니게임',104,'#fff','start')}${T(84,280,'산타 배달, 썰매 레이싱, 눈오리 만들기',38,'#d5e4f7','start')}
+${at(800,285,1.9,'').replace('</g>','')}${sleigh+at(82,2,.9,deer(0))+at(128,-6,.9,deer(1))+L('M34 0L76-4L122-10','#ffd76a',2)}</g>
+${at(110,575,1.7,tree)}${at(330,535,1.6,rider,-18)}${at(560,555,1.7,snowman)}${at(790,535,1.45,snow3(duck,duckF))}${at(930,572,.7,snow3(duck,duckF))}${at(1000,590,1.6,house(100,'#c9805a'))}</svg>`;
+const crd=(x,y,w,h,k)=>{const D=[['#274b86','산타 선물 배달','탭해서 굴뚝에 쏙'],['#3c8a86','썰매 레이싱','장애물을 피해 달리기'],['#d5e7f4','눈오리 만들기','내 집게로 눈밭 꾸미기']][k];const tall=h>w*.6,cx=tall?w/2:w-62,cy=tall?h*.36:h/2;
+ const art=[at(cx-4,cy+4,.85,sleigh)+at(cx-24,cy+42,.7,gift()),P(`M${cx-55} ${h}L${cx-22} 0H${cx+24}L${cx+55} ${h}z`,'#eaf4fa')+at(cx-48,cy+14,.6,tree)+at(cx+48,cy+4,.5,tree)+at(cx,cy+6,.95,rider),at(cx,cy+4,.9,snow3(duck,duckF))][k];
+ const f=k==2?dark:'#fff';return `<svg x="${x}" y="${y}" width="${w}" height="${h}"><clipPath id="q${w}${h}"><rect width="${w}" height="${h}" rx="18"/></clipPath><g clip-path="url(#q${w}${h})">${box(0,0,w,h,0,D[0])}${art}${tall?box(0,h-62,w,62,0,D[0]):''}</g>${tall?T(w/2,h-34,D[1],20,f)+T(w/2,h-13,D[2],13,f):T(18,h/2-2,D[1],22,f,'start')+T(18,h/2+21,D[2],14,f,'start')}</svg>`};
+const scr=(w,h,s)=>{R=11;const land=w>h;let c=box(0,0,w,h,0,'url(#n)')+C(w-34,land?44:h*.045,land?22:17,'#fff3cf');for(let i=0;i<60;i++)c+=`<circle cx="${rnd()*w}" cy="${rnd()*h}" r="${.8+rnd()*1.6}" fill="#fff" opacity=".5"/>`;
+ c+=P(`M0 ${h-60}Q${w*.3} ${h-90} ${w*.6} ${h-55}T${w} ${h-70}V${h}H0z`,'#dbe8f4');
+ if(land){c+=T(w/2,62,'겨울 미니게임',34);const cw=(w-48-88)/3;for(let k=0;k<3;k++)c+=crd(44+k*(cw+24),86,cw,208,k)}
+ else{const ty=h*.125,ch=Math.min(186,(h*.67-24)/3);c+=T(w/2,ty,'겨울 미니게임',40);for(let k=0;k<3;k++)c+=crd(22,ty+30+k*(ch+14),w-44,ch,k);c+=at(w/2,h-26,.6,snowman)}
+ return `<svg class="ph" width="${w*s}" height="${h*s}" viewBox="0 0 ${w} ${h}"><defs><linearGradient id="n" x2="0" y2="1"><stop stop-color="#10234a"/><stop offset="1" stop-color="#4b6da0"/></linearGradient></defs>${c}</svg>`};
+const nf=()=>{R=31;return svg(night(312,60)+hills(470,'#7f9fc8')+hills(530,'#dbe8f4')+T(180,190,'404',104)+T(180,240,'길을 잃었어요',28)+T(180,272,'찾는 페이지가 눈에 묻혔나 봐요',17,'#d5e4f7')
+ +at(52,520,1,tree)+at(318,512,.8,tree)+[[96,560],[122,548],[150,556],[176,543]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="6" ry="4" fill="#a9c4de"/>`).join('')+at(232,520,1.15,snow3(duck,duckF))+T(296,462,'?',44,'#ffd76a')
+ +box(56,612,248,54,27,'#d8443c')+T(180,646,'메뉴로 돌아가기',20)).replace('<svg','<svg class="ph"')};
+const ld=()=>{R=41;return svg(night()+hills(600,'#b9cee5')+hills(650,'#eef5fb')+at(180,330,1.9,snow3(duck,duckF))+T(180,454,'눈을 뭉치는 중',24)+box(70,480,220,14,7,'#0d1c33','opacity=".6"')+box(70,480,143,14,7,'#ffd76a')+C(213,487,13,'#fff')).replace('<svg','<svg class="ph"')};
+const q=new URLSearchParams(location.search).get('v');
+if(q=='og'){document.body.style.width='1200px';b.innerHTML=og(1200)}else if(q=='icon'){document.body.style.cssText='background:none;width:512px';b.innerHTML=icon(512)}else
+b.innerHTML=`<div class="row"><div style="width:360px"><h2>01 파비콘</h2><div style="display:flex;align-items:flex-end;gap:22px">${icon(150)}${icon(64)}${icon(32)}${icon(16)}</div><div class="bar"><div class="tab">${icon(18)}겨울 미니게임</div></div><div class="url">jiye1211.github.io/winter-games</div><div class="cap">가장 작은 크기에서도 오리로 보이게<br>눈과 부리만 남겼어요.</div></div>
+<div><h2>02 OG 이미지</h2><div id="og">${og(780)}</div><div class="cap">링크를 공유할 때 보이는 미리보기 (1200 × 630)</div></div></div>
+<div class="row"><div><h2>03 404 페이지</h2>${nf()}</div><div style="width:360px"><h2>04 폰 화면</h2><div style="display:flex;gap:30px;align-items:flex-end">${scr(320,568,.48)}${scr(412,915,.41)}</div><div class="cap" style="margin-bottom:26px">작은 폰 320 × 568, 큰 폰 412 × 915</div>${scr(740,360,.486)}<div class="cap">가로로 돌리면 카드를 옆으로 나란히 놓아요.<br>버튼은 손가락 크기에 맞춰 48px 이상으로 해요.</div></div>
+<div><h2>05 로딩 속도</h2>${ld()}</div></div>
+<div class="row" style="padding-bottom:50px"><div style="width:1200px"><h2>로딩 속도 목표</h2><table><tr><td>메뉴가 보이기까지 (4G 폰)</td><td>2초 이내</td></tr><tr><td>처음 받는 용량</td><td>300KB 이하</td></tr><tr><td>게임 파일</td><td>고른 게임만 불러오기</td></tr><tr><td>로딩 화면</td><td>0.5초 넘게 걸릴 때만 표시</td></tr></table></div></div>`;
+</script>
