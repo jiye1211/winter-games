@@ -43,10 +43,16 @@ const names={duck:'오리',snowman:'눈사람',santa:'산타',poop:'똥',cat:'�
 // 플레이어가 그린 외곽선을 틀로 등록한다
 const custom=pts=>{const xs=pts.map(q=>q[0]),ys=pts.map(q=>q[1]),a=Math.min(...xs),b=Math.max(...xs),c=Math.min(...ys),d=Math.max(...ys),k=96/Math.max(b-a,d-c,1);
  const n=pts.map(q=>[((q[0]-(a+b)/2)*k).toFixed(1),((q[1]-(c+d)/2)*k).toFixed(1)]);SH.custom=[[p('M'+n.map(q=>q.join(' ')).join('L')+'z')],()=>''];COL.custom=['#ffd98a','#e0a13a','#94661a'];names.custom='내 모양'};
+// 산타가 하늘에서 피할 것
+const storm=C(-24,2,17,'#7f8fb0')+C(24,3,16,'#7f8fb0')+C(-5,-10,22,'#97a6c4')+C(15,-7,16,'#97a6c4')+box(-38,2,74,18,9,'#6f7fa1')+P('M2 14L-10 34H-1L-6 50L14 27H4L10 14z','#ffd76a')+eye(-9,-2,'#22344a')+eye(7,-2,'#22344a')+L('M-14 -10L-6 -7M12 -10L4 -7M-5 7Q-1 3 3 7','#22344a',2.6);
+const owl=P('M-12 -4Q-44 -30 -52 -8Q-36 2 -14 12zM12 -4Q44 -30 52 -8Q36 2 14 12z','#a97b52')+`<ellipse cx="0" cy="2" rx="19" ry="23" fill="#c79a6b"/>`+P('M-17 -12L-15 -29L-4 -19zM17 -12L15 -29L4 -19z','#a97b52')+`<ellipse cx="0" cy="10" rx="11" ry="13" fill="#f3e2c8"/>`+C(-7,-7,7.5,'#fff')+C(7,-7,7.5,'#fff')+eye(-7,-7,'#22344a',3.4)+eye(7,-7,'#22344a',3.4)+P('M-4 -3H4L0 4z','#f2a33a');
+const balloon=P('M0 -46Q34 -46 34 -14Q34 6 10 24H-10Q-34 6 -34 -14Q-34 -46 0 -46z','#e8776d')+P('M0 -46Q14 -46 14 -14Q14 6 5 24H-5Q-14 6 -14 -14Q-14 -46 0 -46z','#fff3cf')+L('M-9 24L-7 36M9 24L7 36','#f3e2c8',2)+box(-10,35,20,14,3,'#a56b43')+L('M-9 40H9','#7a5138',2);
+// 썰매에 앉아서 보이는 썰매 앞부분. 가운데 위가 진행 방향이다
+const sledFront=P('M-104 60Q-74 6 -58 -26H58Q74 6 104 60V120H-104z','#c97a3f')+[-72,-36,0,36,72].map(x=>L(`M${x*.72} -24L${x*1.3} 110`,'#a35c2c',3)).join('')+P('M-70 -24Q0 -40 70 -24V-8Q0 -24 -70 -8z','#8b4a2c')+L('M-112 116Q-96 20 -72 -30Q-66 -58 -84 -58','#d8443c',13)+L('M112 116Q96 20 72 -30Q66 -58 84 -58','#d8443c',13)+L('M-110 112Q-94 20 -71 -30','#ee7a70',4)+L('M110 112Q94 20 71 -30','#ee7a70',4);
 const svg=(body,x,y,w,h,extra='')=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${x} ${y} ${w} ${h}" ${extra}>${body}</svg>`;
 const night='<defs><linearGradient id="n" x2="0" y2="1"><stop stop-color="#10234a"/><stop offset="1" stop-color="#4b6da0"/></linearGradient></defs>'+box(0,0,360,800,0,'url(#n)')+C(296,120,28,'#fff3cf')+flakes(70,640);
 const hill=(y,c)=>P(`M0 ${y}Q80 ${y-46} 180 ${y-8}T360 ${y-20}V800H0z`,c);
 const field=()=>{let c=box(0,0,360,800,0,'#a9cdea')+P('M0 128Q90 84 190 118T360 104V240H0z','#c8dfef');[[24,150,.75],[70,140,.5],[300,136,.6],[340,150,.85]].forEach(([x,y,s])=>c+=at(x,y,s,tree));
  c+=P('M0 150Q180 126 360 150V800H0z','#eaf3fa')+P('M0 370Q120 340 220 380T360 370V800H0z','#dfecf6')+P('M0 580Q160 540 360 590V800H0z','#d3e4f1');[[40,215],[290,205],[60,460],[310,480],[170,190],[24,350]].forEach(([x,y])=>c+=L(`M${x} ${y}q16-7 34 0`,'#bcd4e6',3));return c};
-return {at,T,box,C,P,L,gift,tree,snowman,santa,deer,sleigh,house,rider,COL,outer,inner,hand,fing,snow,names,custom,svg,night,hill,field};
+return {at,T,box,C,P,L,gift,tree,snowman,santa,deer,sleigh,house,rider,COL,outer,inner,hand,fing,snow,names,custom,svg,storm,owl,balloon,sledFront,night,hill,field};
 })();

@@ -16,22 +16,63 @@
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body class="page">
-<main>
+<section id="start" class="start" aria-label="시작 화면">
+  <canvas id="snowfall" aria-hidden="true"></canvas>
+  <h1 id="hillart" aria-label="겨울 미니게임"></h1>
+  <a class="btn" href="#games">시작하기</a>
+</section>
+<main id="menu" hidden>
   <h1 class="title">겨울 미니게임</h1>
   <nav class="games">
-    <a href="santa.html" style="background:#274b86" data-art="santa"><span><b class="title">산타 선물 배달</b><small>탭해서 굴뚝에 쏙</small></span></a>
-    <a href="sled.html" style="background:#2d716d" data-art="sled"><span><b class="title">썰매 레이싱</b><small>장애물을 피해 달리기</small></span></a>
+    <a href="santa.html" style="background:#274b86" data-art="santa"><span><b class="title">산타 선물 배달</b><small>피하면서 굴뚝에 쏙</small></span></a>
+    <a href="sled.html" style="background:#2d716d" data-art="sled"><span><b class="title">썰매 레이싱</b><small>2분 동안 멀리 달리기</small></span></a>
     <a href="snow.html" style="background:#d5e7f4;color:#22405f" data-art="snow"><span><b class="title">눈오리 만들기</b><small>2분 안에 완벽하게 뭉치기</small></span></a>
   </nav>
 </main>
 <script src="js/art.js"></script>
 <script>
+const $ = id => document.getElementById(id);
 const A = Art, art = {
   santa: A.at(72, 66, .85, A.sleigh) + A.at(52, 104, .7, A.gift()),
   sled: A.P('M20 136L52 0H98L130 136z', '#eaf4fa') + A.at(24, 84, .6, A.tree) + A.at(126, 70, .5, A.tree) + A.at(75, 78, .95, A.rider),
   snow: A.at(76, 72, .95, A.snow('duck'))
 };
 document.querySelectorAll('[data-art]').forEach(a => a.insertAdjacentHTML('afterbegin', A.svg(art[a.dataset.art], 0, 0, 150, 136, 'aria-hidden="true"')));
+
+// 시작 화면: 눈 내리는 언덕 위의 타이틀
+const line = (t, y) => `<text x="180" y="${y}" text-anchor="middle" class="title" font-size="72">${t}</text>`;
+const title = line('겨울', 72) + line('미니게임', 146);
+$('hillart').innerHTML = A.svg(
+  A.P('M-900 170Q-500 60 -200 130T180 120T640 100T1300 150V900H-900z', '#7f9fc8') +
+  A.at(-60, 150, .8, A.tree) + A.at(420, 146, .9, A.tree) + A.at(-250, 160, 1.1, A.tree) + A.at(610, 140, 1, A.tree) +
+  `<g transform="translate(6 6)" fill="#c93a30">${title}</g><g fill="#fff">${title}</g>` +
+  A.P('M-900 260Q-300 190 0 172Q180 128 360 172Q700 200 1300 260V900H-900z', '#dbe8f4') +
+  A.P('M-900 330Q-200 250 180 262T1300 320V900H-900z', '#eef5fb') +
+  A.at(28, 232, 1.05, A.tree) + A.at(-24, 262, .8, A.tree) + A.at(-140, 250, .8, A.house(100, '#c9805a')) + A.at(334, 240, .9, A.tree) + A.at(440, 262, .8, A.house(96, '#8c7fb0')) +
+  A.at(262, 236, .85, A.snowman) + A.at(104, 250, .5, A.snow('duck')) + A.at(146, 262, .32, A.snow('duck')), -420, 0, 1200, 380, 'preserveAspectRatio="xMidYMax slice" aria-hidden="true"');
+
+function show() {
+  const menu = location.hash === '#games';
+  $('start').hidden = menu; $('menu').hidden = !menu; scrollTo(0, 0);
+}
+addEventListener('hashchange', show); show();
+
+const fall = $('snowfall'), g = fall.getContext('2d'), still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const flakes = Array.from({ length: 110 }, () => ({ x: Math.random(), y: Math.random(), r: 1 + Math.random() * 3, v: .04 + Math.random() * .07, s: Math.random() * 6 }));
+const size = () => { const q = Math.min(2, devicePixelRatio || 1); fall.width = innerWidth * q; fall.height = innerHeight * q; g.scale(q, q); };
+addEventListener('resize', size); size();
+let last = 0;
+requestAnimationFrame(function snowing(t) {
+  const dt = Math.min(.05, (t - last) / 1000); last = t;
+  if (!$('start').hidden) {
+    g.clearRect(0, 0, innerWidth, innerHeight); g.fillStyle = '#fff';
+    flakes.forEach(f => {
+      if (!still) f.y = (f.y + f.v * dt) % 1.02;
+      g.globalAlpha = .45 + f.r / 8; g.beginPath(); g.arc((f.x + Math.sin(t / 1600 + f.s) * .012) * innerWidth, f.y * innerHeight, f.r, 0, 7); g.fill();
+    });
+  }
+  requestAnimationFrame(snowing);
+});
 </script>
 </body>
 </html>

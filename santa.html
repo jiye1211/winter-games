@@ -11,11 +11,12 @@
 <body class="game" style="background:#274b86">
 <div id="stage">
   <canvas id="c"></canvas>
-  <div class="hud"><div class="pill">점수 <b id="score" style="font-weight:400">0</b></div><div class="pill"><span>선물 <span id="left">20</span>개</span></div><button id="pause" aria-label="일시정지"></button></div>
+  <div class="hud"><div class="pill" id="time">2:00</div><div class="pill">점수 <span id="score">0</span></div><button id="pause" aria-label="일시정지"></button></div>
+  <button id="drop" aria-label="선물 떨어뜨리기" hidden></button>
   <div id="hint" role="status" hidden></div>
 
-  <div class="veil" id="intro" hidden><div class="card"><h1 class="title">산타 선물 배달</h1><p>화면을 탭하면 선물이 떨어져요. 집이 움직이니 조금 일찍 떨어뜨려 굴뚝에 쏙 넣어 보세요. 선물은 20개예요.</p><button class="btn" id="start">시작하기</button><a class="btn soft" href="./">메뉴로</a></div></div>
-  <div class="veil" id="paused" hidden><div class="card"><h2>잠깐 쉬는 중</h2><button class="btn" id="resume">이어서 하기</button><a class="btn soft" href="./">메뉴로</a></div></div>
+  <div class="veil" id="intro" hidden><div class="card"><h1 class="title">산타 선물 배달</h1><p>위아래로 밀어 산타를 움직여요. 먹구름, 부엉이, 열기구를 피하면서 선물 버튼을 눌러 굴뚝에 쏙 넣어 보세요. 2분 동안 진행돼요.</p><button class="btn" id="start">시작하기</button><a class="btn soft" href="./#games">메뉴로</a></div></div>
+  <div class="veil" id="paused" hidden><div class="card"><h2>잠깐 쉬는 중</h2><button class="btn" id="resume">이어서 하기</button><a class="btn soft" href="./#games">메뉴로</a></div></div>
   <div class="veil" id="over" hidden><div class="card" id="result"></div></div>
   <div id="load">눈을 뭉치는 중</div>
 </div>

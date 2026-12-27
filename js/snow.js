@@ -1,5 +1,5 @@
 // 눈 담기(scoop) → 누르기 3번(press) → 열어보기(open)를 2분 동안 되풀이한다
-const LIMIT = 120, PRESSES = 3;
+const PRESSES = 3;
 const POSE = {
   scoop: { lh: [70, 588], rh: [290, 588], pv: [180, 412], lm: [98, 262], rm: [264, 262], s: 1.32, a: 9 },
   press: { lh: [128, 590], rh: [232, 590], pv: [180, 424], lm: [180, 268], rm: [180, 268], s: 1.75, a: 0 },
@@ -10,8 +10,7 @@ let presses = 0, weak = 0, force = 0, holding = false, lock = 0, zone = [.55, .7
 const copy = p => JSON.parse(JSON.stringify(p));
 const hint = t => { $('hint').hidden = !t; $('hint').textContent = t || ''; };
 function hud() {
-  const s = Math.max(0, Math.ceil(time));
-  $('time').textContent = Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+  $('time').textContent = clock(time);
   $('comp').textContent = Math.round(comp) + '%'; $('cbar').style.width = comp + '%';
 }
 function say(t, c = '#22405f') { note = { t, c, a: 0 }; }
@@ -159,14 +158,14 @@ async function start() {
 function finish(late) {
   running = false; phase = 'end'; holding = false; hint(''); $('act').hidden = $('again').hidden = true; hud();
   const c = Math.round(comp), score = Math.max(0, c * 10 - cracks * 50), n = Art.names[kind];
-  $('result').innerHTML = `<h2>${late ? '시간이 다 됐어요!' : kind === 'custom' ? '내 모양 완성!' : '눈' + (kind === 'snowman' ? '사람' : ' ' + n) + ' 완성!'}</h2>${c ? Art.svg(Art.snow(kind, cracks, comp), -90, -72, 180, 140) : ''}<div class="big">${score}점</div><div class="row"><span>완성도 ${c}%</span><span>+${c * 10}</span></div><div class="row"><span>부서진 곳 ${cracks}곳</span><span style="color:#c93a30">${cracks ? -cracks * 50 : 0}</span></div><button class="btn" id="retry">다시 만들기</button><button class="btn soft" id="other">다른 모양 고르기</button><a class="btn soft" href="./">메뉴로</a>`;
+  $('result').innerHTML = `<h2>${late ? '시간이 다 됐어요!' : kind === 'custom' ? '내 모양 완성!' : '눈' + (kind === 'snowman' ? '사람' : ' ' + n) + ' 완성!'}</h2>${c ? Art.svg(Art.snow(kind, cracks, comp), -90, -72, 180, 140) : ''}<div class="big">${score}점</div><div class="row"><span>완성도 ${c}%</span><span>+${c * 10}</span></div><div class="row"><span>부서진 곳 ${cracks}곳</span><span style="color:#c93a30">${cracks ? -cracks * 50 : 0}</span></div><button class="btn" id="retry">다시 만들기</button><button class="btn soft" id="other">다른 모양 고르기</button><a class="btn soft" href="./#games">메뉴로</a>`;
   $('over').hidden = false; $('retry').onclick = start; $('other').onclick = pick;
 }
 function pick() {
   phase = 'pick'; running = false; hint(''); $('over').hidden = $('drawer').hidden = true; $('act').hidden = $('again').hidden = true; document.querySelector('.hud').hidden = true;
   const keys = ['duck', 'snowman', 'santa', 'poop', 'cat', 'dog'];
   if (!keys.includes(kind)) kind = 'duck';
-  $('pick').innerHTML = `<a class="back" href="./" aria-label="메뉴로">‹</a><h1 class="title">눈오리 만들기</h1><p>어떤 모양을 만들까요?</p><div class="molds">${keys.map(k => `<button data-k="${k}" aria-pressed="${k === kind}">${Art.svg(Art.L('M6 6L56 44', Art.COL[k][2], 15) + Art.L('M6 6L56 44', Art.COL[k][1], 10) + Art.outer(k), -66, -66, 132, 124)}${Art.names[k]}</button>`).join('')}</div><button id="own">+ 내가 직접 그리기</button><button class="btn" id="go"></button>`;
+  $('pick').innerHTML = `<a class="back" href="./#games" aria-label="메뉴로">‹</a><h1 class="title">눈오리 만들기</h1><p>어떤 모양을 만들까요?</p><div class="molds">${keys.map(k => `<button data-k="${k}" aria-pressed="${k === kind}">${Art.svg(Art.L('M6 6L56 44', Art.COL[k][2], 15) + Art.L('M6 6L56 44', Art.COL[k][1], 10) + Art.outer(k), -66, -66, 132, 124)}${Art.names[k]}</button>`).join('')}</div><button id="own">+ 내가 직접 그리기</button><button class="btn" id="go"></button>`;
   const show = () => { $('go').textContent = `2분 도전 시작 (${Art.names[kind]})`; document.querySelectorAll('.molds button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === kind)); };
   document.querySelectorAll('.molds button').forEach(b => b.onclick = () => { kind = b.dataset.k; show(); });
   $('go').onclick = start; $('own').onclick = () => { phase = 'draw'; line = []; holding = false; $('usedraw').disabled = true; $('pick').hidden = true; $('drawer').hidden = false; $('drawer').querySelector('p').textContent = '한 번에 모양을 그려 보세요'; };

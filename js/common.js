@@ -16,6 +16,8 @@ function fit() {
 }
 addEventListener('resize', fit); fit();
 
+const clock = s => { s = Math.max(0, Math.ceil(s)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
+const LIMIT = 120; // 모든 게임은 2분
 const point = e => { const r = canvas.getBoundingClientRect(); return [(e.clientX - r.left) / scale, (e.clientY - r.top) / scale]; };
 
 // SVG 그림을 한 번만 비트맵으로 바꿔 둔다. (0, 0)이 기준점이다.
