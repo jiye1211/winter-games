@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>붕어빵 장사 | 겨울 미니게임</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/snow.css">
+</head>
+<body class="game warm" style="background:#b9743f">
+<div id="stage">
+  <canvas id="c"></canvas>
+  <div class="hud"><div class="pill" id="time">1:00</div><div class="pill"><span><span id="money">0</span>원</span></div><button id="pause" aria-label="일시정지"></button></div>
+  <div id="combo" role="status" hidden></div>
+  <div id="hint" role="status" hidden></div>
+  <div id="pick" hidden></div>
+  <div class="veil" id="intro" hidden></div>
+  <div class="veil" id="paused" hidden><div class="card"><h2>잠깐 쉬는 중</h2><button class="btn" id="resume">이어서 하기</button><a class="btn soft" href="./#games">메뉴로</a></div></div>
+  <div class="veil" id="over" hidden><div class="card" id="result"></div></div>
+  <div id="load">눈을 뭉치는 중</div>
+</div>
+<script src="js/art.js"></script>
+<script src="js/common.js"></script>
+<script src="js/drawer.js"></script>
+<script src="js/bungeo.js"></script>
+</body>
+</html>

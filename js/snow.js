@@ -1,4 +1,4 @@
-// 눈 담기(scoop) → 누르기 3번(press) → 열어보기(open)를 2분 동안 되풀이한다
+// 눈 담기(scoop) → 누르기 3번(press) → 열어보기(open)를 1분 동안 되풀이한다
 const PRESSES = 3;
 const POSE = {
   scoop: { lh: [70, 588], rh: [290, 588], pv: [180, 412], lm: [98, 262], rm: [264, 262], s: 1.32, a: 9 },
@@ -6,7 +6,7 @@ const POSE = {
   open: { lh: [54, 612], rh: [306, 612], pv: [180, 498], lm: [62, 404], rm: [298, 404], s: .86, a: 9 }
 };
 let S = {}, kind = 'duck', phase = 'pick', pose, time = LIMIT, fill = 0, comp = 0, cracks = 0, bonus = 0;
-let presses = 0, weak = 0, force = 0, holding = false, lock = 0, zone = [.55, .75], bits = [], dip = 0, note = null, line = [], busy = 0;
+let presses = 0, weak = 0, force = 0, holding = false, lock = 0, zone = [.55, .75], bits = [], dip = 0, note = null, busy = 0;
 const copy = p => JSON.parse(JSON.stringify(p));
 const hint = t => { $('hint').hidden = !t; $('hint').textContent = t || ''; };
 function hud() {
@@ -100,7 +100,6 @@ function meter() {
 let prev = 0;
 function draw(t) {
   const dt = Math.min(.04, t - prev); prev = t;
-  if (phase === 'draw') return drawing();
   if (!paused) motion(dt);
   ctx.drawImage(S.bg.c, 0, 0, 360, 800);
   if (phase === 'pick' || !S.outer) return;
@@ -115,34 +114,14 @@ function draw(t) {
   if (note) { ctx.lineWidth = 7; ctx.strokeStyle = '#fff'; ctx.lineJoin = 'round'; ctx.font = '32px Jua, sans-serif'; ctx.textAlign = 'center'; ctx.strokeText(note.t, 160, 196 + up / 2 - note.a * 10); text(note.t, 160, 196 + up / 2 - note.a * 10, 32, note.c); }
 }
 
-/* 내가 직접 그리기 */
-function drawing() {
-  ctx.fillStyle = '#dcebf6'; ctx.fillRect(0, 0, W, H);
-  ctx.fillStyle = '#f9fcff'; ctx.strokeStyle = '#9dbfd8'; ctx.lineWidth = 2.5; ctx.setLineDash([7, 8]);
-  ctx.beginPath(); ctx.roundRect(24, 110, 312, 400, 24); ctx.fill(); ctx.stroke(); ctx.setLineDash([]);
-  if (line.length < 2) return;
-  ctx.beginPath(); line.forEach(p => ctx.lineTo(...p)); if (!holding) ctx.closePath();
-  ctx.fillStyle = '#e0a13a33'; ctx.fill(); ctx.strokeStyle = '#b57a1c'; ctx.lineWidth = 6; ctx.lineJoin = ctx.lineCap = 'round'; ctx.stroke();
-}
-function big() { const xs = line.map(p => p[0]), ys = line.map(p => p[1]); return line.length > 7 && Math.min(Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys)) > 40; }
-
 canvas.addEventListener('pointerdown', e => {
-  if (phase === 'draw') { canvas.setPointerCapture(e.pointerId); holding = true; line = [point(e)]; $('usedraw').disabled = true; return; }
   if (!running || paused) return;
   if (phase === 'scoop' && fill < 1) {
     fill = Math.min(1, fill + .13); dip = 1; burst(98, 300 + H - 720, 5); $('act').disabled = fill < .3;
     if (fill >= 1) setTimeout(() => { if (phase === 'scoop' && running) toPress(); }, 350);
   } else if (phase === 'press' && lock <= 0 && presses < PRESSES) { canvas.setPointerCapture(e.pointerId); holding = true; force = 0; }
 });
-canvas.addEventListener('pointermove', e => {
-  if (phase !== 'draw' || !holding) return;
-  const p = point(e), q = line[line.length - 1], c = [Math.max(28, Math.min(332, p[0])), Math.max(114, Math.min(506, p[1]))];
-  if (Math.hypot(c[0] - q[0], c[1] - q[1]) > 5) line.push(c);
-});
-const up = () => {
-  if (phase === 'draw') { holding = false; $('usedraw').disabled = !big(); $('drawer').querySelector('p').textContent = big() ? '멋져요! 이 모양으로 시작할까요?' : '조금 더 크게 그려 보세요'; }
-  else if (!paused) release();
-};
+const up = () => { if (!paused) release(); };
 canvas.addEventListener('pointerup', up); canvas.addEventListener('pointercancel', up);
 canvas.addEventListener('contextmenu', e => e.preventDefault());
 
@@ -152,7 +131,7 @@ $('again').onclick = () => toScoop(.45);
 async function start() {
   await load(kind);
   time = LIMIT; comp = cracks = bonus = 0; combo.reset(10); bits = []; note = null; S.snow = null; pose = copy(POSE.scoop); holding = false;
-  $('pick').hidden = $('drawer').hidden = $('over').hidden = true; document.querySelector('.hud').hidden = false;
+  $('pick').hidden = $('over').hidden = true; document.querySelector('.hud').hidden = false;
   toScoop(0); hud(); running = true; paused = false;
 }
 function finish(late) {
@@ -162,19 +141,15 @@ function finish(late) {
   $('over').hidden = false; $('retry').onclick = start; $('other').onclick = pick;
 }
 function pick() {
-  phase = 'pick'; running = false; hint(''); $('over').hidden = $('drawer').hidden = true; $('act').hidden = $('again').hidden = true; document.querySelector('.hud').hidden = true;
+  phase = 'pick'; running = false; hint(''); $('over').hidden = true; $('act').hidden = $('again').hidden = true; document.querySelector('.hud').hidden = true;
   const keys = ['duck', 'snowman', 'santa', 'poop', 'cat', 'dog'];
   if (!keys.includes(kind)) kind = 'duck';
   $('pick').innerHTML = `<a class="back" href="./#games" aria-label="메뉴로">‹</a><h1 class="title">눈오리 만들기</h1><p>어떤 모양을 만들까요?</p><div class="molds">${keys.map(k => `<button data-k="${k}" aria-pressed="${k === kind}">${Art.svg(Art.L('M6 6L56 44', Art.COL[k][2], 15) + Art.L('M6 6L56 44', Art.COL[k][1], 10) + Art.outer(k), -66, -66, 132, 124)}${Art.names[k]}</button>`).join('')}</div><button id="own">+ 내가 직접 그리기</button><button class="btn" id="go"></button>`;
-  const show = () => { $('go').textContent = `2분 도전 시작 (${Art.names[kind]})`; document.querySelectorAll('.molds button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === kind)); };
+  const show = () => { $('go').textContent = `1분 도전 시작 (${Art.names[kind]})`; document.querySelectorAll('.molds button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === kind)); };
   document.querySelectorAll('.molds button').forEach(b => b.onclick = () => { kind = b.dataset.k; show(); });
-  $('go').onclick = start; $('own').onclick = () => { phase = 'draw'; line = []; holding = false; $('usedraw').disabled = true; $('pick').hidden = true; $('drawer').hidden = false; $('drawer').querySelector('p').textContent = '한 번에 모양을 그려 보세요'; };
+  $('go').onclick = start; $('own').onclick = () => drawMold('집게 만들기', '이 모양으로 시작', () => { kind = 'custom'; start(); });
   show(); $('pick').hidden = false;
 }
-$('redraw').onclick = () => { line = []; $('usedraw').disabled = true; };
-$('undraw').onclick = e => { e.preventDefault(); pick(); };
-$('usedraw').onclick = () => { Art.custom(line); kind = 'custom'; start(); };
-
 (async () => {
   const A = Art;
   S.bg = await sprite(A.field(), 0, 0, 360, 800);

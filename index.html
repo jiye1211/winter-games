@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>겨울 미니게임</title>
-<meta name="description" content="산타 배달, 썰매 레이싱, 눈오리 만들기">
+<meta name="description" content="산타 배달, 썰매 레이싱, 눈오리 만들기, 붕어빵 장사">
 <meta property="og:type" content="website">
 <meta property="og:title" content="겨울 미니게임">
-<meta property="og:description" content="산타 배달, 썰매 레이싱, 눈오리 만들기">
+<meta property="og:description" content="산타 배달, 썰매 레이싱, 눈오리 만들기, 붕어빵 장사">
 <meta property="og:url" content="https://jiye1211.github.io/winter-games/">
 <meta property="og:image" content="https://jiye1211.github.io/winter-games/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -16,17 +16,21 @@
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body class="page">
-<section id="start" class="start" aria-label="시작 화면">
-  <canvas id="snowfall" aria-hidden="true"></canvas>
-  <h1 id="hillart" aria-label="겨울 미니게임"></h1>
+<div class="scene" aria-hidden="true">
+  <div id="hillart"></div>
+  <canvas id="snowfall"></canvas>
+</div>
+<section id="start" class="start">
+  <h1 class="sr">겨울 미니게임</h1>
   <a class="btn" href="#games">시작하기</a>
 </section>
 <main id="menu" hidden>
   <h1 class="title">겨울 미니게임</h1>
   <nav class="games">
     <a href="santa.html" style="background:#274b86" data-art="santa"><span><b class="title">산타 선물 배달</b><small>피하면서 굴뚝에 쏙</small></span></a>
-    <a href="sled.html" style="background:#2d716d" data-art="sled"><span><b class="title">썰매 레이싱</b><small>2분 동안 멀리 달리기</small></span></a>
-    <a href="snow.html" style="background:#d5e7f4;color:#22405f" data-art="snow"><span><b class="title">눈오리 만들기</b><small>2분 안에 완벽하게 뭉치기</small></span></a>
+    <a href="sled.html" style="background:#2d716d" data-art="sled"><span><b class="title">썰매 레이싱</b><small>1분 동안 멀리 달리기</small></span></a>
+    <a href="snow.html" style="background:#d5e7f4;color:#22405f" data-art="snow"><span><b class="title">눈오리 만들기</b><small>1분 안에 완벽하게 뭉치기</small></span></a>
+    <a href="bungeo.html" style="background:#8f4f22" data-art="bungeo"><span><b class="title">붕어빵 장사</b><small>주문 보고 노릇노릇 굽기</small></span></a>
   </nav>
 </main>
 <script src="js/art.js"></script>
@@ -35,17 +39,18 @@ const $ = id => document.getElementById(id);
 const A = Art, art = {
   santa: A.at(72, 66, .85, A.sleigh) + A.at(52, 104, .7, A.gift()),
   sled: A.P('M20 136L52 0H98L130 136z', '#eaf4fa') + A.at(24, 84, .6, A.tree) + A.at(126, 70, .5, A.tree) + A.at(75, 78, .95, A.rider),
-  snow: A.at(76, 72, .95, A.snow('duck'))
+  snow: A.at(76, 72, .95, A.snow('duck')),
+  bungeo: A.at(64, 54, .82, A.bun('bung')) + A.at(98, 96, .62, A.bun('snowman'))
 };
 document.querySelectorAll('[data-art]').forEach(a => a.insertAdjacentHTML('afterbegin', A.svg(art[a.dataset.art], 0, 0, 150, 136, 'aria-hidden="true"')));
 
-// 시작 화면: 눈 내리는 언덕 위의 타이틀
+// 시작 화면과 메뉴가 함께 쓰는 눈 내리는 언덕
 const line = (t, y) => `<text x="180" y="${y}" text-anchor="middle" class="title" font-size="72">${t}</text>`;
 const title = line('겨울', 72) + line('미니게임', 146);
 $('hillart').innerHTML = A.svg(
   A.P('M-900 170Q-500 60 -200 130T180 120T640 100T1300 150V900H-900z', '#7f9fc8') +
   A.at(-60, 150, .8, A.tree) + A.at(420, 146, .9, A.tree) + A.at(-250, 160, 1.1, A.tree) + A.at(610, 140, 1, A.tree) +
-  `<g transform="translate(6 6)" fill="#c93a30">${title}</g><g fill="#fff">${title}</g>` +
+  `<g id="sign"><g transform="translate(6 6)" fill="#c93a30">${title}</g><g fill="#fff">${title}</g></g>` +
   A.P('M-900 260Q-300 190 0 172Q180 128 360 172Q700 200 1300 260V900H-900z', '#dbe8f4') +
   A.P('M-900 330Q-200 250 180 262T1300 320V900H-900z', '#eef5fb') +
   A.at(28, 232, 1.05, A.tree) + A.at(-24, 262, .8, A.tree) + A.at(-140, 250, .8, A.house(100, '#c9805a')) + A.at(334, 240, .9, A.tree) + A.at(440, 262, .8, A.house(96, '#8c7fb0')) +
@@ -53,7 +58,7 @@ $('hillart').innerHTML = A.svg(
 
 function show() {
   const menu = location.hash === '#games';
-  $('start').hidden = menu; $('menu').hidden = !menu; scrollTo(0, 0);
+  $('start').hidden = menu; $('sign').style.display = menu ? 'none' : ''; $('menu').hidden = !menu; scrollTo(0, 0);
 }
 addEventListener('hashchange', show); show();
 
@@ -64,13 +69,11 @@ addEventListener('resize', size); size();
 let last = 0;
 requestAnimationFrame(function snowing(t) {
   const dt = Math.min(.05, (t - last) / 1000); last = t;
-  if (!$('start').hidden) {
-    g.clearRect(0, 0, innerWidth, innerHeight); g.fillStyle = '#fff';
-    flakes.forEach(f => {
-      if (!still) f.y = (f.y + f.v * dt) % 1.02;
-      g.globalAlpha = .45 + f.r / 8; g.beginPath(); g.arc((f.x + Math.sin(t / 1600 + f.s) * .012) * innerWidth, f.y * innerHeight, f.r, 0, 7); g.fill();
-    });
-  }
+  g.clearRect(0, 0, innerWidth, innerHeight); g.fillStyle = '#fff';
+  flakes.forEach(f => {
+    if (!still) f.y = (f.y + f.v * dt) % 1.02;
+    g.globalAlpha = .45 + f.r / 8; g.beginPath(); g.arc((f.x + Math.sin(t / 1600 + f.s) * .012) * innerWidth, f.y * innerHeight, f.r, 0, 7); g.fill();
+  });
   requestAnimationFrame(snowing);
 });
 </script>

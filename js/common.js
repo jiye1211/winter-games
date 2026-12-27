@@ -17,10 +17,10 @@ function fit() {
 addEventListener('resize', fit); fit();
 
 const clock = s => { s = Math.max(0, Math.ceil(s)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
-const LIMIT = 120; // 모든 게임은 2분
+const LIMIT = 60; // 모든 게임은 1분
 const EXTRA = 10; // 콤보 목표를 이루면 마지막에 한 번 주는 보너스 타임(초)
 
-// 연속 성공. 목표만큼 이어 가면 2분이 끝날 때 보너스 타임을 한 번 받는다
+// 연속 성공. 목표만큼 이어 가면 1분이 끝날 때 보너스 타임을 한 번 받는다
 const combo = {
   n: 0, best: 0, goal: 10, earned: false, used: false,
   reset(goal) { Object.assign(this, { n: 0, best: 0, goal, earned: false, used: false }); $('combo').hidden = true; $('time').classList.remove('extra'); },

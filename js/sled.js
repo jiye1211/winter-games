@@ -15,7 +15,7 @@ function reset() {
 function hud() { $('dist').textContent = Math.floor(dist) + bonus; $('time').textContent = clock(time); }
 function move(d) { if (running && !paused) lane = Math.max(-1, Math.min(1, lane + d)); }
 function update(dt) {
-  const run = LIMIT - time; time -= dt; bump = Math.max(0, bump - dt);
+  const run = (LIMIT - time) * 2; time -= dt; bump = Math.max(0, bump - dt);
   speed += (Math.min(17, 9 + run * .075) - speed) * Math.min(1, dt * .9);
   const dz = speed * dt;
   dist += dz * 1.6; road += dz; bend = Math.sin(road / 45) * 1.5 + Math.sin(road / 19) * .5;

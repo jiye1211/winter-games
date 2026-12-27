@@ -49,10 +49,26 @@ const owl=P('M-12 -4Q-44 -30 -52 -8Q-36 2 -14 12zM12 -4Q44 -30 52 -8Q36 2 14 12z
 const balloon=P('M0 -46Q34 -46 34 -14Q34 6 10 24H-10Q-34 6 -34 -14Q-34 -46 0 -46z','#e8776d')+P('M0 -46Q14 -46 14 -14Q14 6 5 24H-5Q-14 6 -14 -14Q-14 -46 0 -46z','#fff3cf')+L('M-9 24L-7 36M9 24L7 36','#f3e2c8',2)+box(-10,35,20,14,3,'#a56b43')+L('M-9 40H9','#7a5138',2);
 // 썰매에 앉아서 보이는 썰매 앞부분. 가운데 위가 진행 방향이다
 const sledFront=P('M-104 60Q-74 6 -58 -26H58Q74 6 104 60V120H-104z','#c97a3f')+[-72,-36,0,36,72].map(x=>L(`M${x*.72} -24L${x*1.3} 110`,'#a35c2c',3)).join('')+P('M-70 -24Q0 -40 70 -24V-8Q0 -24 -70 -8z','#8b4a2c')+L('M-112 116Q-96 20 -72 -30Q-66 -58 -84 -58','#d8443c',13)+L('M112 116Q96 20 72 -30Q66 -58 84 -58','#d8443c',13)+L('M-110 112Q-94 20 -71 -30','#ee7a70',4)+L('M110 112Q94 20 71 -30','#ee7a70',4);
+// 붕어빵 장사
+SH.bung=[[p('M30 -6L52 -30Q62 -2 54 30L30 10z'),p('M-14 -24Q4 -46 24 -20z'),p('M-50 4Q-40 -32 0 -31Q30 -28 38 0Q30 31 0 32Q-38 32 -50 4z')],c=>eye(-29,-6,c,4)+L('M-47 9Q-40 13 -35 9',c,3)+L('M-15 -20Q-6 2 -15 23M-2 -14Q6 -7 -2 0Q6 7 -2 14M12 -14Q20 -7 12 0Q20 7 12 14M44 -12L52 -18M44 2H55M44 14L51 20',c,3)];
+SH.carp=[[p('M28 4Q44 -6 48 -34Q66 -16 58 8Q54 28 34 24z'),p('M-20 -14Q0 -38 26 -10z'),p('M-54 -8Q-40 -28 -8 -22Q26 -14 38 10Q26 30 -6 24Q-40 18 -54 -8z')],c=>eye(-34,-9,c,3.6)+L('M-52 -2Q-60 6 -56 14M-46 4Q-52 14 -46 20',c,2.6)+L('M-20 -16Q-14 2 -24 14M-8 -10Q0 -3 -8 4Q0 11 -8 18M6 -6Q14 1 6 8Q14 14 8 20M20 0Q26 7 20 14M46 -14L52 -8M42 10L52 12',c,2.8)];
+const bake={raw:['#fdf0cd','#f2d99c','#d9b56c','#c99f52'],good:['#f9cf86','#dd9440','#a86321','#8a4b16'],burnt:['#7b5a45','#4a3226','#2d1d16','#1f130e']};
+const bun=(k,b='good')=>solid(k,...bake[b],5);
+const FILL={팥:'#6d2b35',슈크림:'#ffd35c',고구마:'#e79a3c',초코:'#5a3522',치즈:'#fff0a8',김치:'#d8442f'};
+const person=(o)=>{const[skin,coat,hat,kind]=o;let c=P('M-38 62Q-38 18 0 16Q38 18 38 62z',coat)+C(0,-6,24,skin);
+ if(kind=='beanie')c+=P('M-26 -8Q-28 -40 0 -40Q28 -40 26 -8Q0 -18 -26 -8z',hat)+C(0,-42,7,'#fff')+L('M-22 20Q0 32 22 20','#ffd76a',9);
+ if(kind=='bun')c+=P('M-25 -8Q-27 -34 0 -34Q27 -34 25 -8Q14 -24 0 -22Q-14 -24 -25 -8z',hat)+C(0,-38,10,hat)+L('M-13 -5a6 6 0 1 0 .1 0M13 -5a6 6 0 1 0 .1 0M-7 0H7','#7a5a48',2)+L('M-20 20Q0 32 20 20','#a873cb',9);
+ if(kind=='muff')c+=P('M-26 4Q-30 -34 0 -34Q30 -34 26 4Q20 -20 0 -22Q-20 -20 -26 4z',hat)+L('M-26 -6Q-24 -38 0 -38Q24 -38 26 -6','#d8443c',4)+C(-26,-2,8,'#f58a7f')+C(26,-2,8,'#f58a7f');
+ return c+C(-8,-2,2.6,'#3b2a1f')+C(8,-2,2.6,'#3b2a1f')+C(-14,5,4,'#f3a48c')+C(14,5,4,'#f3a48c')};
+const PPL=[['#f6cfae','#3d8f73','#d8443c','beanie'],['#efc3a0','#8c7fb0','#c9ccd3','bun'],['#f2c7a5','#3f6fb0','#4a3226','muff']];
+const kettle=P('M-30 -14H18Q26 -14 26 -4L22 30Q20 36 12 36H-24Q-32 36 -34 30L-38 -4Q-38 -14 -30 -14z','#f2c14e')+P('M24 -2L46 -18L52 -10L24 16z','#e0a93a')+L('M-30 -16Q-8 -48 18 -16','#8a5530',6)+`<ellipse cx="-6" cy="-13" rx="25" ry="6" fill="#fbe7b4"/>`+T(-6,20,'반죽',16,'#3b2a1f');
+const breads={bung:'붕어',carp:'잉어',snowman:'눈사람',santa:'산타',poop:'똥'};
+const awning=()=>{let c=box(0,0,360,26,0,'#d8443c');for(let i=0;i<9;i++)c+=P(`M${i*40} 0H${i*40+40}V26A20 16 0 0 1 ${i*40} 26z`,i%2?'#fff3dc':'#d8443c');return c};
+const iron=(k,pour)=>{const s=SH[k][0].join(''),i='w'+(N++);return box(-52,-52,104,104,16,'#4b5563')+box(-47,-47,94,94,13,'#38414d')+`<g transform="scale(.78)"><g fill="#1f262e" stroke="#59646f" stroke-width="7" stroke-linejoin="round">${s}</g>`+(pour?`<clipPath id="${i}">${s}</clipPath><g clip-path="url(#${i})">${P('M-70 -6Q-30 -20 0 -8T70 -12V70H-70z','#fbe7b4')}</g>`:'')+'</g>'};
 const svg=(body,x,y,w,h,extra='')=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${x} ${y} ${w} ${h}" ${extra}>${body}</svg>`;
 const night='<defs><linearGradient id="n" x2="0" y2="1"><stop stop-color="#10234a"/><stop offset="1" stop-color="#4b6da0"/></linearGradient></defs>'+box(0,0,360,800,0,'url(#n)')+C(296,120,28,'#fff3cf')+flakes(70,640);
 const hill=(y,c)=>P(`M0 ${y}Q80 ${y-46} 180 ${y-8}T360 ${y-20}V800H0z`,c);
 const field=()=>{let c=box(0,0,360,800,0,'#a9cdea')+P('M0 128Q90 84 190 118T360 104V240H0z','#c8dfef');[[24,150,.75],[70,140,.5],[300,136,.6],[340,150,.85]].forEach(([x,y,s])=>c+=at(x,y,s,tree));
  c+=P('M0 150Q180 126 360 150V800H0z','#eaf3fa')+P('M0 370Q120 340 220 380T360 370V800H0z','#dfecf6')+P('M0 580Q160 540 360 590V800H0z','#d3e4f1');[[40,215],[290,205],[60,460],[310,480],[170,190],[24,350]].forEach(([x,y])=>c+=L(`M${x} ${y}q16-7 34 0`,'#bcd4e6',3));return c};
-return {at,T,box,C,P,L,gift,tree,snowman,santa,deer,sleigh,house,rider,COL,outer,inner,hand,fing,snow,names,custom,svg,storm,owl,balloon,sledFront,night,hill,field};
+return {at,T,box,C,P,L,gift,tree,snowman,santa,deer,sleigh,house,rider,COL,outer,inner,hand,fing,snow,names,custom,svg,bun,FILL,person,PPL,kettle,breads,awning,iron,storm,owl,balloon,sledFront,night,hill,field};
 })();

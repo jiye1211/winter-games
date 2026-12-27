@@ -20,7 +20,7 @@ function drop() {
   cool = .45; gifts.push({ x: X + 14, y: y + 24, vy: 0, a: 0 });
 }
 function update(dt) {
-  const run = LIMIT - time; time -= dt; cool -= dt; hurt -= dt;
+  const run = (LIMIT - time) * 2; time -= dt; cool -= dt; hurt -= dt;
   y += (aim - y) * Math.min(1, dt * 13);
   const v = 105 + run * .75;
   houses.forEach(h => h.x -= v * dt);
