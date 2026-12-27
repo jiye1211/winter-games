@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>겨울 미니게임</title>
+<meta name="description" content="산타 배달, 썰매 레이싱, 눈오리 만들기">
+<meta property="og:type" content="website">
+<meta property="og:title" content="겨울 미니게임">
+<meta property="og:description" content="산타 배달, 썰매 레이싱, 눈오리 만들기">
+<meta property="og:url" content="https://jiye1211.github.io/winter-games/">
+<meta property="og:image" content="https://jiye1211.github.io/winter-games/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="page">
+<main>
+  <h1>겨울 미니게임</h1>
+  <nav class="games">
+    <a href="santa.html" style="background:#274b86" data-art="santa"><span>산타 선물 배달<small>탭해서 굴뚝에 쏙</small></span></a>
+    <a href="sled.html" style="background:#2d716d" data-art="sled"><span>썰매 레이싱<small>장애물을 피해 달리기</small></span></a>
+    <a href="snow.html" style="background:#d5e7f4;color:#22405f" data-art="snow"><span>눈오리 만들기<small>2분 안에 완벽하게 뭉치기</small></span></a>
+  </nav>
+</main>
+<script src="js/art.js"></script>
+<script>
+const A = Art, art = {
+  santa: A.at(72, 66, .85, A.sleigh) + A.at(52, 104, .7, A.gift()),
+  sled: A.P('M20 136L52 0H98L130 136z', '#eaf4fa') + A.at(24, 84, .6, A.tree) + A.at(126, 70, .5, A.tree) + A.at(75, 78, .95, A.rider),
+  snow: A.at(76, 72, .95, A.snow('duck'))
+};
+document.querySelectorAll('[data-art]').forEach(a => a.insertAdjacentHTML('afterbegin', A.svg(art[a.dataset.art], 0, 0, 150, 136, 'aria-hidden="true"')));
+</script>
+</body>
+</html>

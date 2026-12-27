@@ -7,7 +7,7 @@ description: 겨울 미니게임의 화면을 그리거나 고칠 때, 새 모�
 
 1. `docs/game-design.md`와 `docs/ui-guide.md`를 읽는다. "결정"은 지키고, "제안"을 바꾸면 문서도 고친다.
 2. 최신 초안을 본다. 눈오리는 `drafts/snow-duck-draft.png`가 기준이고, `winter-games-draft.png` 안의 눈오리 화면은 이전 버전이다.
-3. 그림은 `drafts/source/`의 코드를 다시 쓴다.
+3. 그림은 `drafts/source/`의 코드를 다시 쓴다. 실제 게임에 쓰는 그림은 `js/art.js`에 있다.
    - `lib.js`: 산타, 썰매, 집, 나무, 눈사람 등 공통 그림
    - `snow-duck.html`: 모양 틀(`SH`), 틀 색(`COL`), 양손 집게(`tongs`)
    - `extras.html`: 파비콘, OG 이미지, 404, 폰 화면, 로딩

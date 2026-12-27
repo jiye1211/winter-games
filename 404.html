@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>길을 잃었어요 | 겨울 미니게임</title>
+<link rel="icon" href="/winter-games/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/winter-games/css/style.css">
+</head>
+<body class="page">
+<main>
+  <h1 style="font-size:96px;margin:40px 0 0">404</h1>
+  <p style="font-size:28px;margin:0">길을 잃었어요</p>
+  <p style="font-size:17px;margin:8px 0 0">찾는 페이지가 눈에 묻혔나 봐요</p>
+  <div id="art"></div>
+  <a class="btn" href="/winter-games/">메뉴로 돌아가기</a>
+</main>
+<script src="/winter-games/js/art.js"></script>
+<script>
+document.getElementById('art').innerHTML = Art.svg(Art.at(180, 110, 1.3, Art.snow('duck')) + Art.at(50, 150, .9, Art.tree) + Art.at(315, 150, .75, Art.tree) + Art.T(262, 50, '?', 44, '#ffd76a'), 0, 0, 360, 190, 'aria-hidden="true"');
+</script>
+</body>
+</html>

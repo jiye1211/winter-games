@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>눈오리 만들기 | 겨울 미니게임</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/snow.css">
+</head>
+<body class="game" style="background:#dcebf6">
+<div id="stage">
+  <canvas id="c"></canvas>
+  <div class="hud"><div class="pill" id="time">2:00</div><div class="pill" style="padding:0 12px"><small>완성도</small><span class="bar"><i id="cbar"></i></span><span id="comp">0%</span></div><button id="pause" aria-label="일시정지"></button></div>
+  <div id="hint" role="status" hidden></div>
+  <div id="acts" style="position:absolute;left:92px;right:92px;bottom:14px">
+    <button class="btn soft" id="again" hidden style="background:#17304f;color:#fff;font-size:16px;min-height:48px;margin-top:8px">눈 더 붙이기</button>
+    <button class="btn green" id="act" hidden style="min-height:48px;margin-top:8px">집게 닫기</button>
+  </div>
+  <div id="pick" hidden></div>
+  <div id="drawer" hidden><a class="back" href="#" id="undraw" aria-label="틀 고르기로">‹</a><h1>집게 만들기</h1><p>한 번에 모양을 그려 보세요</p><button class="btn soft" id="redraw">다시 그리기</button><button class="btn" id="usedraw" disabled>이 모양으로 시작</button></div>
+  <div class="veil" id="intro" hidden></div>
+  <div class="veil" id="paused" hidden><div class="card"><h2>잠깐 쉬는 중</h2><button class="btn" id="resume">이어서 하기</button><a class="btn soft" href="./">메뉴로</a></div></div>
+  <div class="veil" id="over" hidden><div class="card" id="result"></div></div>
+  <div id="load">눈을 뭉치는 중</div>
+</div>
+<script src="js/art.js"></script>
+<script src="js/common.js"></script>
+<script src="js/snow.js"></script>
+</body>
+</html>

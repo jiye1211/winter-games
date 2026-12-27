@@ -1,0 +1,44 @@
+@import url('https://fonts.googleapis.com/css2?family=Jua&display=swap');
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; height: 100%; font-family: Jua, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; color: #22405f; }
+body.game { overflow: hidden; overscroll-behavior: none; position: fixed; inset: 0; user-select: none; -webkit-user-select: none; }
+#stage { position: absolute; left: 50%; top: 50%; width: 360px; transform-origin: 0 0; overflow: hidden; }
+#stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; }
+button { font: inherit; border: 0; cursor: pointer; color: inherit; }
+button:focus-visible, a:focus-visible { outline: 4px solid #ffd76a; outline-offset: 2px; }
+[hidden] { display: none !important; }
+.hud { position: absolute; left: 14px; right: 14px; top: 16px; display: flex; gap: 8px; pointer-events: none; }
+.pill { background: #17304f; color: #fff; border-radius: 22px; height: 42px; padding: 0 16px; font-size: 19px; display: flex; align-items: center; gap: 9px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pill small { font-size: 15px; color: #c6d9ec; }
+.bar { width: 48px; height: 8px; border-radius: 4px; background: #44607f; overflow: hidden; }
+.bar i { display: block; height: 100%; width: 0; background: #ffd76a; }
+#pause { pointer-events: auto; margin-left: auto; width: 48px; height: 48px; margin-top: -3px; border-radius: 50%; background: #17304f; color: #fff; padding: 0; display: grid; place-items: center; }
+#hint { position: absolute; top: 72px; left: 50%; transform: translateX(-50%); background: #fff; color: #22405f; border-radius: 18px; padding: 8px 16px; font-size: 17px; white-space: nowrap; pointer-events: none; }
+.veil { position: absolute; inset: 0; background: rgba(16, 32, 60, .5); display: grid; place-items: center; padding: 24px; }
+.card { width: 100%; background: #f9fcff; border-radius: 28px; padding: 24px; text-align: center; }
+.card h1, .card h2 { font-weight: 400; margin: 0 0 8px; font-size: 27px; }
+.card p { margin: 0 0 18px; font-size: 17px; line-height: 1.5; color: #4d6c8b; word-break: keep-all; }
+.card .big { font-size: 56px; color: #c93a30; line-height: 1.2; margin: 4px 0; }
+.card svg { width: 190px; height: 160px; background: #c9dff0; border-radius: 18px; display: block; margin: 4px auto 8px; }
+.row { display: flex; justify-content: space-between; font-size: 18px; margin: 6px 4px; }
+.btn { display: grid; place-items: center; width: 100%; min-height: 52px; border-radius: 26px; background: #c93a30; color: #fff; font-size: 20px; text-decoration: none; margin-top: 12px; }
+.btn.soft { background: #dcebf6; color: #22405f; font-size: 18px; }
+.btn.green { background: #2f7d63; }
+.btn:disabled { opacity: .45; }
+#load { position: absolute; inset: 0; display: grid; place-items: center; font-size: 22px; color: #fff; background: #274b86; opacity: 0; animation: show 0s .5s forwards; }
+@keyframes show { to { opacity: 1; } }
+
+/* 메뉴와 404 */
+body.page { min-height: 100%; height: auto; background: linear-gradient(#10234a, #4b6da0) fixed; color: #fff; }
+main { max-width: 440px; margin: 0 auto; padding: max(40px, env(safe-area-inset-top)) 22px 40px; text-align: center; }
+main h1 { font-weight: 400; font-size: 42px; margin: 12px 0 28px; }
+.games { display: grid; gap: 18px; }
+.games a { position: relative; display: block; height: 136px; border-radius: 22px; overflow: hidden; color: #fff; text-decoration: none; text-align: left; }
+.games svg { position: absolute; right: 0; top: 0; height: 100%; width: 150px; }
+.games span { position: absolute; left: 20px; top: 38px; font-size: 25px; }
+.games small { display: block; font-size: 15px; margin-top: 6px; }
+@media (orientation: landscape) and (max-height: 520px) {
+  main { max-width: 760px; padding-top: 16px; } main h1 { font-size: 32px; margin: 0 0 14px; }
+  .games { grid-template-columns: repeat(3, 1fr); } .games a { height: 210px; text-align: center; }
+  .games svg { width: 100%; height: 135px; } .games span { left: 0; right: 0; top: 140px; font-size: 20px; } .games small { font-size: 13px; margin-top: 3px; }
+}
