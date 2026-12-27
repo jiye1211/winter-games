@@ -1,18 +1,18 @@
 // 썰매에 앉아 앞을 보는 시점. z는 앞쪽 거리(1 = 썰매 앞), 가까울수록 크게 그린다
 const FAR = 30, SKY = 262, NEAR = () => H - 88, LANE = 150;
-let S = {}, lane = 0, cam = 0, dist = 0, speed = 0, time = LIMIT, items = [], sides = [], gap = 0, road = 0, bend = 0, hits = 0, bump = 0, from = null, flakes = [];
+let S = {}, lane = 0, cam = 0, dist = 0, speed = 0, time = LIMIT, items = [], sides = [], gap = 0, road = 0, bend = 0, hits = 0, bonus = 0, bump = 0, from = null, flakes = [];
 
 const kz = z => 1 / z;
 const sx = (x, z) => 180 + (x - cam) * LANE * kz(z) + bend * (1 - kz(z)) ** 2 * 70;
 const sy = z => SKY + (NEAR() - SKY) * kz(z);
 
 function reset() {
-  lane = cam = dist = hits = bump = road = 0; speed = 6; time = LIMIT; items = []; gap = 6; from = null;
+  combo.reset(30); lane = cam = dist = bonus = hits = bump = road = 0; speed = 6; time = LIMIT; items = []; gap = 6; from = null;
   sides = Array.from({ length: 22 }, (_, i) => ({ x: (i % 2 ? 1 : -1) * (2.15 + (i * 7 % 5) * .28), z: 1 + i * FAR / 22, k: .8 + (i * 3 % 4) / 8 }));
   flakes = Array.from({ length: 46 }, () => ({ x: (Math.random() - .5) * 7, h: Math.random() * 2.4, z: 1 + Math.random() * 11 }));
   hud();
 }
-function hud() { $('dist').textContent = Math.floor(dist); $('time').textContent = clock(time); }
+function hud() { $('dist').textContent = Math.floor(dist) + bonus; $('time').textContent = clock(time); }
 function move(d) { if (running && !paused) lane = Math.max(-1, Math.min(1, lane + d)); }
 function update(dt) {
   const run = LIMIT - time; time -= dt; bump = Math.max(0, bump - dt);
@@ -24,7 +24,10 @@ function update(dt) {
   sides.forEach(o => { o.z -= dz; if (o.z < .6) o.z += FAR; });
   flakes.forEach(f => { f.z -= dz * .8; if (f.z < .7) { f.z += 11; f.x = (Math.random() - .5) * 7; } });
   const hit = items.find(o => !o.hit && o.was > 1.05 && o.z <= 1.05 && Math.abs(o.x - cam) < .55);
-  if (hit) { hit.hit = true; hits++; bump = .8; speed = 3; items = items.filter(o => o.hit || o.z > 1); }
+  if (hit) { hit.hit = true; hits++; combo.cut(); bump = .8; speed = 3; items = items.filter(o => o.hit || o.z > 1); }
+  // 한 줄을 무사히 지나갈 때마다 콤보 1
+  const row = items.filter(o => !o.hit && !o.done && o.z <= 1);
+  if (row.length) { row.forEach(o => o.done = true); if (!hit && combo.add() % 10 === 0) { bonus += 50; combo.show(combo.n === combo.goal ? '보너스 타임 획득! +50m' : combo.n + ' 콤보! +50m'); } }
   items = items.filter(o => o.z > .55 && !(o.hit && bump < .55));
   if ((gap -= dz) <= 0) {
     // 한 줄에 최대 2개라서 언제나 지나갈 길이 있다
@@ -35,7 +38,7 @@ function update(dt) {
     gap = speed * (.95 - run * .0018) + Math.random() * 3;
   }
   hud();
-  if (time <= 0) finish();
+  if (time <= 0 && !(time = combo.extra())) finish();
 }
 function strip(a, b, z1, z2, color) {
   ctx.fillStyle = color; ctx.beginPath();
@@ -79,7 +82,7 @@ function draw(t) {
 function start() { reset(); running = true; paused = false; $('intro').hidden = $('over').hidden = true; }
 function finish() {
   running = false;
-  $('result').innerHTML = `<h2>2분 레이싱 끝!</h2><div class="big">${Math.floor(dist)} m</div><div class="row"><span>부딪힌 횟수</span><span>${hits}번</span></div><button class="btn" id="retry">다시 하기</button><a class="btn soft" href="./#games">메뉴로</a>`;
+  $('result').innerHTML = `<h2>레이싱 끝!</h2><div class="big">${Math.floor(dist) + bonus} m</div><div class="row"><span>달린 거리</span><span>${Math.floor(dist)} m</span></div>${combo.rows(bonus + ' m')}<div class="row"><span>부딪힌 횟수</span><span>${hits}번</span></div><button class="btn" id="retry">다시 하기</button><a class="btn soft" href="./#games">메뉴로</a>`;
   $('over').hidden = false; $('retry').onclick = start;
 }
 // 밀면 바로 옮기고, 밀지 않고 떼면 탭한 쪽으로 옮긴다

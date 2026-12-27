@@ -18,6 +18,27 @@ addEventListener('resize', fit); fit();
 
 const clock = s => { s = Math.max(0, Math.ceil(s)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
 const LIMIT = 120; // 모든 게임은 2분
+const EXTRA = 10; // 콤보 목표를 이루면 마지막에 한 번 주는 보너스 타임(초)
+
+// 연속 성공. 목표만큼 이어 가면 2분이 끝날 때 보너스 타임을 한 번 받는다
+const combo = {
+  n: 0, best: 0, goal: 10, earned: false, used: false,
+  reset(goal) { Object.assign(this, { n: 0, best: 0, goal, earned: false, used: false }); $('combo').hidden = true; $('time').classList.remove('extra'); },
+  add() {
+    this.n++; this.best = Math.max(this.best, this.n);
+    if (this.n >= this.goal && !this.earned) { this.earned = true; this.show('보너스 타임 획득!'); }
+    else if (this.n > 1) this.show(this.n + ' 콤보!');
+    return this.n;
+  },
+  cut() { this.n = 0; },
+  show(t) { const e = $('combo'); e.textContent = t; e.hidden = false; e.classList.remove('pop'); void e.offsetWidth; e.classList.add('pop'); },
+  // 시간이 다 됐을 때 부른다. 보너스 타임이 남았으면 그 초를, 아니면 0을 돌려준다
+  extra() {
+    if (!this.earned || this.used) return 0;
+    this.used = true; $('time').classList.add('extra'); this.show(`보너스 타임 ${EXTRA}초!`); return EXTRA;
+  },
+  rows(bonus) { return `<div class="row"><span>콤보 보너스</span><span>+${bonus}</span></div><div class="row"><span>최고 콤보</span><span>${this.best}</span></div>` + (this.used ? '<div class="row"><span>보너스 타임</span><span>10초 받음</span></div>' : ''); }
+};
 const point = e => { const r = canvas.getBoundingClientRect(); return [(e.clientX - r.left) / scale, (e.clientY - r.top) / scale]; };
 
 // SVG 그림을 한 번만 비트맵으로 바꿔 둔다. (0, 0)이 기준점이다.

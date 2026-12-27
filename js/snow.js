@@ -5,7 +5,7 @@ const POSE = {
   press: { lh: [128, 590], rh: [232, 590], pv: [180, 424], lm: [180, 268], rm: [180, 268], s: 1.75, a: 0 },
   open: { lh: [54, 612], rh: [306, 612], pv: [180, 498], lm: [62, 404], rm: [298, 404], s: .86, a: 9 }
 };
-let S = {}, kind = 'duck', phase = 'pick', pose, time = LIMIT, fill = 0, comp = 0, cracks = 0;
+let S = {}, kind = 'duck', phase = 'pick', pose, time = LIMIT, fill = 0, comp = 0, cracks = 0, bonus = 0;
 let presses = 0, weak = 0, force = 0, holding = false, lock = 0, zone = [.55, .75], bits = [], dip = 0, note = null, line = [], busy = 0;
 const copy = p => JSON.parse(JSON.stringify(p));
 const hint = t => { $('hint').hidden = !t; $('hint').textContent = t || ''; };
@@ -40,11 +40,11 @@ function toOpen() {
 function release() {
   if (!holding) return;
   holding = false; lock = .55; presses++;
-  if (force < zone[0]) { weak++; comp += (100 - comp) * .1 * fill; say('조금 약해요', '#3f6f9b'); }
+  if (force < zone[0]) { weak++; combo.cut(); comp += (100 - comp) * .1 * fill; say('조금 약해요', '#3f6f9b'); }
   else if (force <= zone[1]) {
     const mid = (zone[0] + zone[1]) / 2, near = 1 - Math.abs(force - mid) / (zone[1] - zone[0]);
-    comp += (100 - comp) * .32 * near * fill; cracks = Math.max(0, cracks - 1); say(near > .8 ? '완벽해요!' : '좋아요!', '#2f7d63');
-  } else { comp = Math.max(0, comp - 6); cracks = Math.min(5, cracks + 1); say('너무 세요!', '#c93a30'); }
+    comp += (100 - comp) * .32 * near * fill; cracks = Math.max(0, cracks - 1); if (combo.add() >= 3) bonus = Math.min(200, bonus + 20); say(near > .8 ? '완벽해요!' : '좋아요!', '#2f7d63');
+  } else { combo.cut(); comp = Math.max(0, comp - 6); cracks = Math.min(5, cracks + 1); say('너무 세요!', '#c93a30'); }
   if (comp > 99.4) comp = 100;
   burst(180, 330 + H - 720, 10); newZone(); hud();
 }
@@ -52,7 +52,7 @@ function burst(x, y, n) { for (let i = 0; i < n; i++) bits.push({ x: x + (Math.r
 
 function update(dt) {
   time -= dt; hud();
-  if (time <= 0) return finish(true);
+  if (time <= 0 && !(time = combo.extra())) return finish(true);
   lock -= dt;
   if (phase === 'press') {
     if (holding) { force += dt * (.62 + comp * .004); if (force >= 1) { force = 1; release(); } }
@@ -112,7 +112,7 @@ function draw(t) {
   if (phase === 'scoop') { ctx.fillStyle = '#17304f'; ctx.beginPath(); ctx.roundRect(110, 146, 140, 14, 7); ctx.fill(); ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.roundRect(113, 149, Math.max(8, 134 * fill), 8, 4); ctx.fill(); }
   ctx.restore();
   ctx.fillStyle = '#fff'; bits.forEach(b => { ctx.globalAlpha = 1 - b.t / .8; ctx.beginPath(); ctx.arc(b.x, b.y, b.r, 0, 7); ctx.fill(); }); ctx.globalAlpha = 1;
-  if (note) { ctx.lineWidth = 7; ctx.strokeStyle = '#fff'; ctx.lineJoin = 'round'; ctx.font = '32px Jua, sans-serif'; ctx.textAlign = 'center'; ctx.strokeText(note.t, 160, 158 + up / 2 - note.a * 10); text(note.t, 160, 158 + up / 2 - note.a * 10, 32, note.c); }
+  if (note) { ctx.lineWidth = 7; ctx.strokeStyle = '#fff'; ctx.lineJoin = 'round'; ctx.font = '32px Jua, sans-serif'; ctx.textAlign = 'center'; ctx.strokeText(note.t, 160, 196 + up / 2 - note.a * 10); text(note.t, 160, 196 + up / 2 - note.a * 10, 32, note.c); }
 }
 
 /* 내가 직접 그리기 */
@@ -151,14 +151,14 @@ $('again').onclick = () => toScoop(.45);
 
 async function start() {
   await load(kind);
-  time = LIMIT; comp = cracks = 0; bits = []; note = null; S.snow = null; pose = copy(POSE.scoop); holding = false;
+  time = LIMIT; comp = cracks = bonus = 0; combo.reset(10); bits = []; note = null; S.snow = null; pose = copy(POSE.scoop); holding = false;
   $('pick').hidden = $('drawer').hidden = $('over').hidden = true; document.querySelector('.hud').hidden = false;
   toScoop(0); hud(); running = true; paused = false;
 }
 function finish(late) {
   running = false; phase = 'end'; holding = false; hint(''); $('act').hidden = $('again').hidden = true; hud();
-  const c = Math.round(comp), score = Math.max(0, c * 10 - cracks * 50), n = Art.names[kind];
-  $('result').innerHTML = `<h2>${late ? '시간이 다 됐어요!' : kind === 'custom' ? '내 모양 완성!' : '눈' + (kind === 'snowman' ? '사람' : ' ' + n) + ' 완성!'}</h2>${c ? Art.svg(Art.snow(kind, cracks, comp), -90, -72, 180, 140) : ''}<div class="big">${score}점</div><div class="row"><span>완성도 ${c}%</span><span>+${c * 10}</span></div><div class="row"><span>부서진 곳 ${cracks}곳</span><span style="color:#c93a30">${cracks ? -cracks * 50 : 0}</span></div><button class="btn" id="retry">다시 만들기</button><button class="btn soft" id="other">다른 모양 고르기</button><a class="btn soft" href="./#games">메뉴로</a>`;
+  const c = Math.round(comp), score = Math.max(0, c * 10 + bonus - cracks * 50), n = Art.names[kind];
+  $('result').innerHTML = `<h2>${late ? '시간이 다 됐어요!' : kind === 'custom' ? '내 모양 완성!' : '눈' + (kind === 'snowman' ? '사람' : ' ' + n) + ' 완성!'}</h2>${c ? Art.svg(Art.snow(kind, cracks, comp), -90, -72, 180, 140) : ''}<div class="big">${score}점</div><div class="row"><span>완성도 ${c}%</span><span>+${c * 10}</span></div>${combo.rows(bonus)}<div class="row"><span>부서진 곳 ${cracks}곳</span><span style="color:#c93a30">${cracks ? -cracks * 50 : 0}</span></div><button class="btn" id="retry">다시 만들기</button><button class="btn soft" id="other">다른 모양 고르기</button><a class="btn soft" href="./#games">메뉴로</a>`;
   $('over').hidden = false; $('retry').onclick = start; $('other').onclick = pick;
 }
 function pick() {

@@ -1,11 +1,11 @@
 // 산타를 위아래로 움직여 장애물을 피하면서 굴뚝에 선물을 넣는다
 const GROUND = () => H - 118, X = 74, K = .74, TOP = 128, LOW = () => GROUND() - 210;
 const KIND = [[96, '#7d9b8a'], [112, '#c9805a'], [96, '#8c7fb0'], [104, '#b8894e']], FOES = ['storm', 'owl', 'balloon'];
-let S = {}, y = 220, aim = 220, score = 0, sent = 0, hits = 0, time = LIMIT, gifts = [], houses = [], foes = [], pops = [];
+let S = {}, y = 220, aim = 220, score = 0, sent = 0, hits = 0, bonus = 0, time = LIMIT, gifts = [], houses = [], foes = [], pops = [];
 let cool = 0, hurt = 0, next = 2.5, finger = null;
 
 function reset() {
-  y = aim = 220; score = sent = hits = 0; time = LIMIT; gifts = []; houses = []; foes = []; pops = []; cool = hurt = 0; next = 2.5; finger = null;
+  y = aim = 220; score = sent = hits = bonus = 0; combo.reset(10); time = LIMIT; gifts = []; houses = []; foes = []; pops = []; cool = hurt = 0; next = 2.5; finger = null;
   addHouse(330); addHouse(); addHouse(); hud();
 }
 function addHouse(x) {
@@ -13,6 +13,7 @@ function addHouse(x) {
   houses.push({ x: x ?? last.x + KIND[last.k][0] + 60 + Math.random() * 80, k });
 }
 function hud() { $('score').textContent = score; $('time').textContent = clock(time); }
+const total = () => { score = Math.max(0, sent + bonus - hits); };
 function pop(s, x, y, c = '#fff', z = 20) { pops.push({ s, x, y, c, z, t: 0 }); }
 function drop() {
   if (!running || paused || cool > 0 || hurt > 0) return;
@@ -36,21 +37,22 @@ function update(dt) {
   foes = foes.filter(f => f.x > -70);
   if (hurt <= 0) {
     const f = foes.find(f => f.x > X - 58 && f.x < X + 128 && Math.abs(fy(f) - y) < 42);
-    if (f) { hits++; hurt = 1.5; score = Math.max(0, score - 1); pop('쿵! -1', X + 60, y - 44, '#ffb3a8', 26); }
+    if (f) { hits++; hurt = 1.5; combo.cut(); total(); pop('쿵! -1', X + 60, y - 44, '#ffb3a8', 26); }
   }
   gifts = gifts.filter(g => {
     const py = g.y, mouth = GROUND() - 134;
     g.vy += 480 * dt; g.y += g.vy * dt; g.x += 45 * dt; g.a += 40 * dt;
     if (py < mouth && g.y >= mouth && houses.some(h => Math.abs(h.x + KIND[h.k][0] - 22 - g.x) < 24)) {
-      score++; sent++; pop('+1', g.x, mouth - 14, '#ffd76a', 30); return false;
+      const n = combo.add(), more = n >= 6 ? 2 : n >= 3 ? 1 : 0;
+      sent++; bonus += more; total(); pop('+' + (1 + more), g.x, mouth - 14, '#ffd76a', 30); return false;
     }
-    if (g.y > GROUND() - 4) { pop('아깝다!', g.x, GROUND() - 16, '#fff', 18); return false; }
+    if (g.y > GROUND() - 4) { combo.cut(); pop('아깝다!', g.x, GROUND() - 16, '#fff', 18); return false; }
     return true;
   });
   pops = pops.filter(p => (p.t += dt) < .9);
   $('drop').classList.toggle('wait', cool > 0 || hurt > 0);
   hud();
-  if (time <= 0) finish();
+  if (time <= 0 && !(time = combo.extra())) finish();
 }
 const fy = f => f.y + (f.k === 'owl' ? Math.sin(f.s) * 14 : 0);
 function draw(t) {
@@ -65,7 +67,7 @@ function draw(t) {
 function start() { reset(); running = true; paused = false; $('intro').hidden = $('over').hidden = true; $('drop').hidden = false; }
 function finish() {
   running = false; $('drop').hidden = true;
-  $('result').innerHTML = `<h2>2분 배달 끝!</h2><div class="big">${score}점</div><div class="row"><span>배달한 선물</span><span>${sent}개</span></div><div class="row"><span>부딪힌 횟수</span><span>${hits}번</span></div><button class="btn" id="retry">다시 하기</button><a class="btn soft" href="./#games">메뉴로</a>`;
+  $('result').innerHTML = `<h2>배달 끝!</h2><div class="big">${score}점</div><div class="row"><span>배달한 선물</span><span>${sent}개</span></div>${combo.rows(bonus)}<div class="row"><span>부딪힌 횟수</span><span style="color:#c93a30">${hits}번${hits ? ' -' + hits : ''}</span></div><button class="btn" id="retry">다시 하기</button><a class="btn soft" href="./#games">메뉴로</a>`;
   $('over').hidden = false; $('retry').onclick = start;
 }
 const clampY = v => Math.max(TOP - 14, Math.min(LOW() + 14, v));

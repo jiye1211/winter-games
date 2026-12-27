@@ -1,0 +1,78 @@
+<!DOCTYPE html><meta charset="utf-8"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap">
+<style>body{margin:0;background:#efe6dc;font-family:Jua;color:#3b2a1f;width:1320px}#g{display:grid;grid-template-columns:repeat(3,360px);gap:44px 60px;padding:44px 60px 50px}
+.p svg{display:block;border-radius:30px;box-shadow:0 0 0 7px #3b2a1f}.p div{font-size:22px;margin:0 0 18px 4px}text{font-family:Jua}</style><div id="g"></div><script src="lib.js"></script><script>
+// 붕어빵 장사 화면 초안 (아직 게임으로 만들지 않음)
+const e=(x,y,a,b=a)=>`<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}"/>`,p=d=>`<path d="${d}"/>`;
+const eye=(x,y,c,r=2.8)=>C(x,y,r,c);
+const body='M-28 44Q-34 4 0 2Q34 4 28 44Q0 51-28 44z';
+const SH={
+duck:[[p('M-46 6Q-42 40 0 40Q46 40 48-4Q47-16 36-11Q20-2 4-4Q-42-8-46 6z'),p('M-32-28L-54-21Q-53-12-32-13z'),e(-14,-24,23)],c=>eye(-20,-30,c,3.4)+L('M6 12Q24 22 34 4',c,3)],
+snowman:[[e(0,20,31,28),e(0,-19,21),p('M-23-33Q0-28 23-33V-39Q14-40 13-42L11-58Q0-62-11-58L-13-42Q-14-40-23-39z')],c=>eye(-7,-21,c)+eye(7,-21,c)+L('M0-15L9-12',c,4)+L('M-17-4Q0 5 17-4M9 0L13 13',c,4)+eye(0,18,c)+eye(0,29,c)],
+santa:[[p(body),e(0,-14,23),p('M-24-12Q-27 24 0 27Q27 24 24-12Q0 4-24-12z'),p('M-24-22Q-14-60 14-54Q32-47 33-28Q24-36 21-22z'),e(34,-24,7),p('M-26-28Q0-34 26-28Q31-22 26-17Q0-23-26-17Q-31-22-26-28z')],c=>eye(-8,-11,c)+eye(8,-11,c)+L('M-9 0Q-4 3 0-1Q4 3 9 0',c,3)+L('M-24 36Q0 42 24 36',c,3)],
+poop:[[e(0,31,45,17),e(0,10,34,16),e(1,-9,23,14),p('M-14-15Q-14-28 2-34Q8-38 4-50Q24-38 17-15Q2-7-14-15z')],c=>eye(-11,8,c,3.4)+eye(11,8,c,3.4)+L('M-6 15Q0 21 6 15',c,3)],
+cat:[[p('M20 40Q60 40 52 4Q46-8 40 2Q44 24 18 26z'),p(body),p('M-30-18L-27-54L-4-38z'),p('M30-18L27-54L4-38z'),e(0,-17,31,25)],c=>eye(-12,-19,c,3.2)+eye(12,-19,c,3.2)+L('M-5-9Q-2-5 0-10Q2-5 5-9',c,2.6)+L('M-20-10L-36-7M20-10L36-7M-20-14L-36-17M20-14L36-17',c,2)+L('M-8 44V34M8 44V34',c,3)],
+dog:[[p('M20 34Q46 26 48 4Q42-6 36 2Q34 14 20 18z'),p(body),e(0,-20,28,26),e(0,-9,15,12),p('M-18-42Q-46-42-44-8Q-40 10-28-2Q-24-22-14-36z'),p('M18-42Q46-42 44-8Q40 10 28-2Q24-22 14-36z')],c=>eye(-10,-24,c,3.2)+eye(10,-24,c,3.2)+`<ellipse cx="0" cy="-14" rx="5" ry="3.6" fill="${c}"/>`+L('M0-10V-6Q-4-2-7-5M0-6Q4-2 7-5',c,2.4)+L('M-8 44V34M8 44V34',c,3)]};
+const COL={duck:['#7fd6cb','#2f9c92','#1d6f69'],snowman:['#8fb8f2','#4a7fd0','#2c569b'],santa:['#f58a7f','#d8443c','#96281f'],poop:['#dcb5f0','#a873cb','#734495'],cat:['#ffc0cf','#e77f9b','#a94a67'],dog:['#c4df8b','#83ad43','#56772a']};
+let N=0;const grad=(a,b)=>{const id='z'+(N++);return[id,`<radialGradient id="${id}" cx=".36" cy=".26" r=".85"><stop stop-color="${a}"/><stop offset="1" stop-color="${b}"/></radialGradient>`]};
+const solid=(k,a,b,edge,det,w=7)=>{const[i,g]=grad(a,b),s=SH[k][0].join('');return `<defs>${g}</defs><g fill="${edge}" stroke="${edge}" stroke-width="${w}" stroke-linejoin="round">${s}</g><g fill="url(#${i})">${s}</g>${SH[k][1](det)}`};
+const outer=k=>{const[a,b,c]=COL[k];return solid(k,a,b,c,c)+`<ellipse cx="-12" cy="-32" rx="7" ry="4" fill="#fff" opacity=".55" transform="rotate(-30 -12 -32)"/>`};
+const inner=(k,fill)=>{const[a,b,c]=COL[k],s=SH[k][0].join('');const id='y'+(N++);return `<clipPath id="${id}">${s}</clipPath><g fill="${b}" stroke="${b}" stroke-width="15" stroke-linejoin="round">${s}</g><g fill="${a}" stroke="${a}" stroke-width="9" stroke-linejoin="round">${s}</g><g fill="${c}">${s}</g>${fill?`<g clip-path="url(#${id})">${P(`M-70 ${40-fill*90}Q-40 ${28-fill*90}-16 ${42-fill*90}T30 ${36-fill*90}T70 ${40-fill*90}V70H-70z`,'#eef6fc')}${P('M-70 34Q0 20 70 36V70H-70z','#d3e3f0')}</g>`:''}`};
+const snowS=(k,hurt)=>{const id='x'+(N++);const s=solid(k,'#ffffff','#d6e5f1','#a9c5dc','#86a9c5',4);
+ if(!hurt)return `<ellipse cx="6" cy="44" rx="56" ry="11" fill="#9dbdd6" opacity=".7"/>`+s;
+ return `<ellipse cx="6" cy="44" rx="56" ry="11" fill="#9dbdd6" opacity=".7"/><mask id="${id}"><rect x="-80" y="-80" width="160" height="160" fill="#fff"/><path d="M52-26L30-18L34-6L22 2L31 12L27 20L60 18z M-60-34L-44-28L-40-20L-46-14L-40-6L-60-4z M-22-54L-14-42L-6-46L0-38L8-44L10-56z" fill="#000"/></mask><g mask="url(#${id})">${s}</g>${L('M31 12L18 16L12 26L2 28M-14-42L-10-30L-16-20M-30 10L-22 20L-26 30','#6f97b8',2.6)}`+[[44,34,7],[56,40,5],[38,44,4],[-54,38,6],[-62,44,4],[60,28,3.5],[-46,46,3]].map(([x,y,r])=>P(`M${x-r} ${y}L${x-r*.3} ${y-r}L${x+r} ${y-r*.4}L${x+r*.7} ${y+r*.7}L${x-r*.5} ${y+r*.8}z`,'#fff','stroke="#a9c5dc" stroke-width="1.5"')).join('')};
+
+SH.bung=[[p('M30 -6L52 -30Q62 -2 54 30L30 10z'),p('M-14 -24Q4 -46 24 -20z'),p('M-50 4Q-40 -32 0 -31Q30 -28 38 0Q30 31 0 32Q-38 32 -50 4z')],c=>eye(-29,-6,c,4)+L('M-47 9Q-40 13 -35 9',c,3)+L('M-15 -20Q-6 2 -15 23M-2 -14Q6 -7 -2 0Q6 7 -2 14M12 -14Q20 -7 12 0Q20 7 12 14M44 -12L52 -18M44 2H55M44 14L51 20',c,3)];
+SH.carp=[[p('M28 4Q44 -6 48 -34Q66 -16 58 8Q54 28 34 24z'),p('M-20 -14Q0 -38 26 -10z'),p('M-54 -8Q-40 -28 -8 -22Q26 -14 38 10Q26 30 -6 24Q-40 18 -54 -8z')],c=>eye(-34,-9,c,3.6)+L('M-52 -2Q-60 6 -56 14M-46 4Q-52 14 -46 20',c,2.6)+L('M-20 -16Q-14 2 -24 14M-8 -10Q0 -3 -8 4Q0 11 -8 18M6 -6Q14 1 6 8Q14 14 8 20M20 0Q26 7 20 14M46 -14L52 -8M42 10L52 12',c,2.8)];
+const bake={raw:['#fdf0cd','#f2d99c','#d9b56c','#c99f52'],good:['#f9cf86','#dd9440','#a86321','#8a4b16'],burnt:['#7b5a45','#4a3226','#2d1d16','#1f130e']};
+const bun=(k,b='good')=>solid(k,...bake[b],5);
+const FILL={팥:'#6d2b35',슈크림:'#ffd35c',고구마:'#e79a3c',초코:'#5a3522',치즈:'#fff0a8',김치:'#d8442f'};
+const names={bung:'붕어',carp:'잉어',snowman:'눈사람',santa:'산타',poop:'똥'};
+// 무쇠 틀 한 칸
+const iron=(k,st,fill)=>{const s=SH[k][0].join(''),i='w'+(N++);let c=box(-52,-52,104,104,16,'#4b5563')+box(-47,-47,94,94,13,'#38414d')+`<g transform="scale(.78)"><g fill="#1f262e" stroke="#59646f" stroke-width="7" stroke-linejoin="round">${s}</g>`;
+ if(st=='pour')c+=`<clipPath id="${i}">${s}</clipPath><g clip-path="url(#${i})">${P('M-70 6Q-30 -8 0 4T70 0V70H-70z','#fbe7b4')}</g>`;
+ else if(st&&st!='empty')c+=bun(k,st);
+ if(fill)c+=`<ellipse cx="-2" cy="4" rx="20" ry="11" fill="${FILL[fill]}"/><ellipse cx="-7" cy="1" rx="7" ry="3" fill="#fff" opacity=".35"/>`;return c+'</g>'};
+const gauge=(x,y,v)=>box(x-40,y,80,10,5,'#2b1d14')+box(x-38,y+2,38,6,3,'#f2d99c')+box(x,y+2,20,6,0,'#5fae6e')+box(x+20,y+2,18,6,3,'#c94a34')+P(`M${x-38+76*v} ${y+1}l-6 -9h12z`,'#fff');
+const person=(o)=>{const[skin,coat,hat,kind]=o;let c=P('M-38 62Q-38 18 0 16Q38 18 38 62z',coat)+C(0,-6,24,skin);
+ if(kind=='beanie')c+=P('M-26 -8Q-28 -40 0 -40Q28 -40 26 -8Q0 -18 -26 -8z',hat)+C(0,-42,7,'#fff')+L('M-22 20Q0 32 22 20','#ffd76a',9);
+ if(kind=='bun')c+=P('M-25 -8Q-27 -34 0 -34Q27 -34 25 -8Q14 -24 0 -22Q-14 -24 -25 -8z',hat)+C(0,-38,10,hat)+L('M-13 -5a6 6 0 1 0 .1 0M13 -5a6 6 0 1 0 .1 0M-7 0H7','#7a5a48',2)+L('M-20 20Q0 32 20 20','#a873cb',9);
+ if(kind=='muff')c+=P('M-26 4Q-30 -34 0 -34Q30 -34 26 4Q20 -20 0 -22Q-20 -20 -26 4z',hat)+L('M-26 -6Q-24 -38 0 -38Q24 -38 26 -6','#d8443c',4)+C(-26,-2,8,'#f58a7f')+C(26,-2,8,'#f58a7f');
+ return c+C(-8,-2,2.6,'#3b2a1f')+C(8,-2,2.6,'#3b2a1f')+C(-14,5,4,'#f3a48c')+C(14,5,4,'#f3a48c')};
+const PPL=[['#f6cfae','#3d8f73','#d8443c','beanie'],['#efc3a0','#8c7fb0','#c9ccd3','bun'],['#f2c7a5','#3f6fb0','#4a3226','muff']];
+const mouth=(x,y,m)=>L(m=='o'?`M${x-3} ${y}a3 3.4 0 1 0 .1 0`:m=='sad'?`M${x-5} ${y+3}Q${x} ${y-2} ${x+5} ${y+3}`:`M${x-6} ${y}Q${x} ${y+7} ${x+6} ${y}`,'#3b2a1f',2.6);
+const awning=(y)=>{let c=box(0,y,360,26,0,'#d8443c');for(let i=0;i<9;i++)c+=P(`M${i*40} ${y}H${i*40+40}V${y+26}A20 16 0 0 1 ${i*40} ${y+26}z`,i%2?'#fff3dc':'#d8443c');return c};
+const nightS=()=>{R=9;return box(0,0,360,720,0,'#1c2b52')+flakes(50,230)};
+const wood=(y,h)=>box(0,y,360,h,0,'#b9743f')+[0,1,2,3,4,5].map(i=>L(`M0 ${y+18+i*34}H360`,'#a26232',2)).join('');
+const hudB=(t,m,gold)=>box(14,14,92,40,20,gold?'#ffc93f':'#3b2a1f')+T(60,41,t,20,gold?'#3b2a1f':'#fff')+box(114,14,140,40,20,'#3b2a1f')+T(184,41,m,19,'#ffe1a1')+C(328,34,20,'#3b2a1f')+box(321,26,5,16,1,'#fff')+box(330,26,5,16,1,'#fff');
+const ticket=(x,y,k,f,q,pat,done)=>box(x-52,y,104,88,8,'#fffaf0','stroke="#d9c3a0" stroke-width="2"')+C(x,y,5,'#c94a34')+at(x-20,y+34,.44,bun(k))+T(x+26,y+34,'×'+q,20,'#3b2a1f')+C(x-34,y+66,7,FILL[f])+T(x-22,y+72,f,15.5,'#3b2a1f','start')+box(x-44,y+79,88,5,2.5,'#eadbc4')+box(x-44,y+79,88*pat,5,2.5,pat<.35?'#d8443c':'#5fae6e')+(done?C(x+38,y+66,11,'#3d8f73')+L(`M${x+33} ${y+66}l4 4l7 -8`,'#fff',3):'');
+const tub=(x,y,f,on)=>box(x-29,y,58,54,12,on?'#fff3cf':'#8a5530')+`<ellipse cx="${x}" cy="${y+20}" rx="22" ry="13" fill="#5f3a20"/><ellipse cx="${x}" cy="${y+19}" rx="19" ry="10" fill="${FILL[f]}"/><ellipse cx="${x-6}" cy="${y+16}" rx="6" ry="2.5" fill="#fff" opacity=".4"/>`+T(x,y+48,f,14.5,on?'#3b2a1f':'#fff');
+const kettle=P('M-30 -14H18Q26 -14 26 -4L22 30Q20 36 12 36H-24Q-32 36 -34 30L-38 -4Q-38 -14 -30 -14z','#f2c14e')+P('M24 -2L46 -18L52 -10L24 16z','#e0a93a')+L('M-30 -16Q-8 -48 18 -16','#8a5530',6)+`<ellipse cx="-6" cy="-13" rx="25" ry="6" fill="#fbe7b4"/>`+T(-6,20,'반죽',16,'#3b2a1f');
+const tip=(t,y=528,c='#3b2a1f')=>box(180-t.length*7.6-14,y-20,t.length*15.2+28,32,16,c)+T(180,y+2,t,16);
+const play=(o)=>{let c=nightS()+awning(62);
+ for(let i=0;i<8;i++)c+=C(24+i*45,116+(i%2)*5,5,'#ffe08a');
+ [60,180,300].forEach((x,i)=>{c+=at(x,190,1,person(PPL[i]))+mouth(x,200,o.mood[i])});
+ c+=box(0,240,360,14,0,'#8a5530')+wood(254,466);
+ o.orders.forEach((q,i)=>c+=ticket(60+i*120,260,...q));
+ c+=box(6,360,348,142,18,'#6b7480')+box(10,364,340,134,15,'#59626d');
+ o.grill.forEach((q,i)=>{const x=66+i*114;c+=at(x,422,1,iron(q[0],q[1],q[2]))+gauge(x,484,q[3]);if(q[1]=='burnt')c+=[0,1,2].map(j=>C(x-16+j*16,366-j%2*10,9,'#8b8f97aa')).join('')});
+ c+=at(66,600,1.05,kettle);['팥','슈크림','고구마','초코'].forEach((f,i)=>c+=tub(158+(i%2)*66,558+(i/2|0)*64,f,o.on==f));
+ c+=box(262,558,86,54,14,'#3d8f73')+T(305,591,'포장',19)+box(262,622,86,54,14,'#6b4a35')+T(305,655,'버리기',17);
+ return svg(c+hudB(o.t,o.m,o.gold)+(o.tip?tip(o.tip):'')+(o.extra||''))};
+const bg=()=>box(0,0,360,720,0,'#fdf3e2')+awning(0);
+const pickB=()=>{let c=bg()+`<text x="180" y="98" font-size="36" text-anchor="middle" style="font-family:DK" fill="#3b2a1f">붕어빵 장사</text>`+T(180,134,'오늘 쓸 틀 3개를 골라 주세요',19,'#6b4a35');
+ const on=['bung','snowman','poop'];[...Object.keys(names),'own'].forEach((k,i)=>{const x=22+i%2*162,y=154+(i/2|0)*146,s=on.indexOf(k);
+ if(k=='own')c+=box(x,y,154,134,20,'none','stroke="#b9743f" stroke-width="3" stroke-dasharray="8 7"')+L(`M${x+77} ${y+38}v36M${x+59} ${y+56}h36`,'#b9743f',6)+T(x+77,y+118,'직접 그리기',18,'#8a5530');
+ else c+=box(x,y,154,134,20,'#fffdf8',s>=0?'stroke="#d8443c" stroke-width="5"':'stroke="#ead9bf" stroke-width="2"')+at(x+77,y+56,.9,bun(k))+T(x+77,y+122,names[k],18,'#3b2a1f')+(s>=0?C(x+134,y+20,13,'#d8443c')+T(x+134,y+26,s+1,17):'')});
+ return svg(c+box(22,630,316,54,27,'#d8443c')+T(180,664,'재료 준비하기',21))};
+const prep=()=>{let c=bg()+T(180,92,'재료 준비',28,'#3b2a1f')+T(180,122,'내용물 4가지를 골라 주세요',19,'#6b4a35')+box(22,142,316,104,20,'#fff','stroke="#ead9bf" stroke-width="2"')+at(80,194,1,kettle)+T(142,188,'밀가루 반죽',20,'#3b2a1f','start')+T(142,214,'모든 빵에 꼭 들어가요',15.5,'#6b4a35','start');
+ const on=['팥','슈크림','고구마','초코'];Object.keys(FILL).forEach((f,i)=>{const x=22+i%3*108,y=264+(i/3|0)*150,s=on.includes(f);c+=box(x,y,100,138,18,'#fffdf8',s?'stroke="#d8443c" stroke-width="5"':'stroke="#ead9bf" stroke-width="2"')+`<ellipse cx="${x+50}" cy="${y+60}" rx="35" ry="22" fill="#8a5530"/><ellipse cx="${x+50}" cy="${y+56}" rx="30" ry="17" fill="${FILL[f]}"/><ellipse cx="${x+40}" cy="${y+51}" rx="9" ry="4" fill="#fff" opacity=".4"/>`+T(x+50,y+114,f,18,'#3b2a1f')+(s?C(x+84,y+18,11,'#d8443c')+L(`M${x+79} ${y+18}l4 4l7 -8`,'#fff',3):'')});
+ return svg(c+T(180,594,'붕어, 눈사람, 똥 틀로 장사해요',17,'#6b4a35')+box(22,630,316,54,27,'#d8443c')+T(180,664,'2분 장사 시작',21))};
+const O=[['bung','팥',2,.86],['snowman','슈크림',1,.62],['poop','초코',1,.9]];
+const s3=()=>play({t:'1:48',m:'0원',mood:['','',''],orders:O,grill:[['bung','pour','팥',.12],['snowman','pour',null,.04],['poop','empty',null,0]],on:'슈크림',tip:'반죽을 붓고 주문서의 내용물을 넣어요'});
+const s4=()=>play({t:'1:21',m:'6,000원',mood:['','o','sad'],orders:[O[0],['snowman','고구마',1,.5],['poop','초코',2,.24]],grill:[['bung','good',null,.62],['snowman','raw',null,.3],['poop','burnt',null,.97]],tip:'초록 구간에서 꺼내야 노릇노릇해요',extra:box(20,344,92,28,14,'#3d8f73')+T(66,364,'지금 꺼내기!',15)+box(256,344,76,28,14,'#c94a34')+T(294,364,'탔어요!',15)});
+const s5=()=>play({t:'0:43',m:'21,500원',mood:['','',''],orders:[['bung','팥',2,.7,1],['bung','슈크림',1,.8],['snowman','초코',1,.75]],grill:[['bung','raw',null,.34],['snowman','good',null,.58],['poop','pour','초코',.1]],extra:at(104,216,.5,bun('bung'),-14)+at(80,224,.5,bun('bung'),8)+`<g stroke="#3b2a1f" stroke-width="7" paint-order="stroke" stroke-linejoin="round">${T(180,150,'5 콤보!',36,'#ffd76a')}${T(74,150,'+3,000원',20,'#fff')}</g>`,tip:'주문대로 포장해서 건네면 돈을 받아요'});
+const s6=()=>{let c=nightS()+awning(62)+wood(520,200)+at(60,560,.9,person(PPL[0]))+mouth(60,569,'')+at(300,560,.9,person(PPL[2]))+mouth(300,569,'')+box(26,96,308,540,28,'#fffaf0')+T(180,142,'오늘 장사 끝!',28,'#3b2a1f')+at(104,196,.7,bun('bung'))+at(180,196,.7,bun('snowman'))+at(254,198,.7,bun('poop'))+T(180,300,'48,500원',50,'#c93a30');
+ [['판매한 붕어빵','31개'],['콤보 보너스','+6,500원'],['최고 콤보','11'],['태운 붕어빵','2개 -1,000원'],['보너스 타임','10초 획득']].forEach(([a,b],i)=>c+=T(52,340+i*31,a,17.5,'#6b4a35','start')+T(308,340+i*31,b,17.5,i==3?'#c93a30':'#3b2a1f','end'));
+ return svg(c+box(48,500,264,50,25,'#d8443c')+T(180,532,'다시 장사하기',20)+box(48,560,264,44,22,'#f3e2c8')+T(180,589,'메뉴로',18,'#3b2a1f'))};
+g.innerHTML=[['1. 틀 고르기',pickB],['2. 재료 준비',prep],['3. 주문 보고 반죽과 속 넣기',s3],['4. 굽고 제때 꺼내기',s4],['5. 포장해서 건네기',s5],['6. 장사 결과',s6]].map(([t,f])=>`<div class="p"><div>${t}</div>${f()}</div>`).join('');
+</script>

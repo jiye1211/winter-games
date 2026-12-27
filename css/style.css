@@ -60,3 +60,8 @@ main h1.title { font-size: 48px; line-height: 1.2; text-shadow: 4px 4px 0 #0a173
 #drop svg { width: 54px; height: 54px; }
 #drop:active { transform: scale(.94); }
 #drop.wait { opacity: .55; }
+/* 콤보 */
+#combo { position: absolute; left: 0; right: 0; top: 108px; text-align: center; font-size: 34px; color: #ffd76a; -webkit-text-stroke: 8px #17304f; paint-order: stroke fill; pointer-events: none; opacity: 0; }
+#combo.pop { animation: pop 1.1s; }
+@keyframes pop { 0% { opacity: 0; transform: scale(.6); } 15% { opacity: 1; transform: scale(1.12); } 25%, 70% { opacity: 1; transform: scale(1); } 100% { opacity: 0; transform: translateY(-14px); } }
+#time.extra { background: #ffc93f; color: #17304f; }
